@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v11_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Хмарний платіжний сервіс, інтеграція Stripe, пропрієтарна ліцензія.",
+    "expected": {
+      "domain": "fintech",
+      "deployment": "saas_cloud",
+      "primary_integration": "Stripe",
+      "license_type": "proprietary"
+    }
+  },
+  {
+    "id": "v11_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Локально розгортувана платформа магазину з відкритою ліцензією MIT.",
+    "expected": {
+      "domain": "ecommerce",
+      "deployment": "on_premise",
+      "primary_integration": null,
+      "license_type": "open_source"
+    }
+  },
+  {
+    "id": "v11_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Освітня система для хмари та власного сервера; інтеграція Teams.",
+    "expected": {
+      "domain": "edtech",
+      "deployment": "hybrid",
+      "primary_integration": "Teams",
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Локальна IDE, код доступний з обмеженнями ліцензії.",
+    "expected": {
+      "domain": "devtools",
+      "deployment": "desktop_mobile",
+      "primary_integration": null,
+      "license_type": "source_available"
+    }
+  },
+  {
+    "id": "v11_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Мобільний калькулятор кредитів без серверної частини.",
+    "expected": {
+      "domain": "fintech",
+      "deployment": "desktop_mobile",
+      "primary_integration": null,
+      "license_type": null
+    }
+  }
+]

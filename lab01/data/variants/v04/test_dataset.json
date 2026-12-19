@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v04_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Desktop 2.4.0 працює стабільно весь день, чудово!",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "stability",
+      "app_version": "2.4.0",
+      "platform": "desktop"
+    }
+  },
+  {
+    "id": "v04_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Гарна іконка, але меню настільки заплутане, що важко знайти налаштування.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "usability",
+      "app_version": null,
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "У вебверсії доступний CSV-експорт.",
+    "expected": {
+      "sentiment": "neutral",
+      "topic": "features",
+      "app_version": null,
+      "platform": "web"
+    }
+  },
+  {
+    "id": "v04_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Android v1.1.0: підписка надто дорога.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "pricing",
+      "app_version": "1.1.0",
+      "platform": "android"
+    }
+  },
+  {
+    "id": "v04_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Нарешті додали пошук, саме те, що треба!",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "features",
+      "app_version": null,
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На iOS зависає і закривається без попередження.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "stability",
+      "app_version": null,
+      "platform": "ios"
+    }
+  },
+  {
+    "id": "v04_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "v2.3.0: кнопка меню тепер зверху.",
+    "expected": {
+      "sentiment": "neutral",
+      "topic": "usability",
+      "app_version": "2.3.0",
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Тариф приємно дешевий, ціна виправдана.",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "pricing",
+      "app_version": null,
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "У вебверсії бракує експорту, без нього незручно.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "features",
+      "app_version": null,
+      "platform": "web"
+    }
+  },
+  {
+    "id": "v04_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Desktop: ціна ліцензії 30 євро.",
+    "expected": {
+      "sentiment": "neutral",
+      "topic": "pricing",
+      "app_version": null,
+      "platform": "desktop"
+    }
+  },
+  {
+    "id": "v04_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "android 4.0.0 меню супер, все знайшов.",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "usability",
+      "app_version": "4.0.0",
+      "platform": "android"
+    }
+  },
+  {
+    "id": "v04_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "v3.2.0: дизайн ок, але додаток часто вилітає.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "stability",
+      "app_version": "3.2.0",
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Після оновлення додано фільтр за датою.",
+    "expected": {
+      "sentiment": "neutral",
+      "topic": "features",
+      "app_version": null,
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "На iOS більше жодного падіння, дуже задоволений.",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "stability",
+      "app_version": null,
+      "platform": "ios"
+    }
+  },
+  {
+    "id": "v04_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Цінник зависокий, не купуватиму.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "pricing",
+      "app_version": null,
+      "platform": null
+    }
+  }
+]

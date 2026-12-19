@@ -1,0 +1,22 @@
+{
+  "title": "Програмні продукти",
+  "enum_fields": {
+    "domain": [
+      "fintech",
+      "ecommerce",
+      "edtech",
+      "devtools"
+    ],
+    "deployment": [
+      "saas_cloud",
+      "on_premise",
+      "hybrid",
+      "desktop_mobile"
+    ]
+  },
+  "optional_fields": {
+    "primary_integration": "str: явно названа інтеграція",
+    "license_type": "enum: open_source proprietary source_available"
+  },
+  "rules": "hybrid лише за явної підтримки і хмари, і локального сервера; desktop_mobile — встановлюваний клієнт без заявленого сервера. Ліцензія: open_source, proprietary, source_available (явно обмежена); тариф не визначає ліцензію."
+}

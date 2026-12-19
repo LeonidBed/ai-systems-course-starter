@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v03_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "INFO service=gateway: вхід підтверджено.",
+    "expected": {
+      "log_level": "info",
+      "event_type": "auth",
+      "service_name": "gateway",
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "WARN service=orders: DB_TIMEOUT, повтор успішний.",
+    "expected": {
+      "log_level": "warning",
+      "event_type": "database",
+      "service_name": "orders",
+      "error_code": "DB_TIMEOUT"
+    }
+  },
+  {
+    "id": "v03_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "ERROR: мережевий запит завершився кодом 504.",
+    "expected": {
+      "log_level": "error",
+      "event_type": "network",
+      "service_name": null,
+      "error_code": "504"
+    }
+  },
+  {
+    "id": "v03_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "FATAL service=worker: OutOfMemoryError, процес зупинився.",
+    "expected": {
+      "log_level": "fatal",
+      "event_type": "application",
+      "service_name": "worker",
+      "error_code": "OutOfMemoryError"
+    }
+  },
+  {
+    "id": "v03_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "INFO: фонове завдання успішно завершене.",
+    "expected": {
+      "log_level": "info",
+      "event_type": "application",
+      "service_name": null,
+      "error_code": null
+    }
+  }
+]

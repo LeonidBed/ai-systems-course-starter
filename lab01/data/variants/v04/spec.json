@@ -1,0 +1,21 @@
+{
+  "title": "Відгуки користувачів",
+  "enum_fields": {
+    "sentiment": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "topic": [
+      "stability",
+      "usability",
+      "pricing",
+      "features"
+    ]
+  },
+  "optional_fields": {
+    "app_version": "str: версія без v",
+    "platform": "enum: ios android web desktop"
+  },
+  "rules": "Тема за головним твердженням; змішаний з істотною проблемою — negative. Платформа лише явно названа."
+}

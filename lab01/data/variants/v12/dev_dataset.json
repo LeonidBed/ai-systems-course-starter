@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v12_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "GET /catalog, публічний без авторизації, 100 req/min, явно актуальний.",
+    "expected": {
+      "http_method": "GET",
+      "auth_type": "none",
+      "rate_limit": "100 req/min",
+      "deprecated": false
+    }
+  },
+  {
+    "id": "v12_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "POST /orders, авторизація X-API-Key.",
+    "expected": {
+      "http_method": "POST",
+      "auth_type": "api_key",
+      "rate_limit": null,
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "PATCH /profile, Bearer OAuth, 30 req/min, deprecated.",
+    "expected": {
+      "http_method": "PATCH",
+      "auth_type": "bearer_oauth",
+      "rate_limit": "30 req/min",
+      "deprecated": true
+    }
+  },
+  {
+    "id": "v12_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "DELETE /drafts, Basic Auth, актуальний.",
+    "expected": {
+      "http_method": "DELETE",
+      "auth_type": "basic",
+      "rate_limit": null,
+      "deprecated": false
+    }
+  },
+  {
+    "id": "v12_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "GET /stats, API key.",
+    "expected": {
+      "http_method": "GET",
+      "auth_type": "api_key",
+      "rate_limit": null,
+      "deprecated": null
+    }
+  }
+]

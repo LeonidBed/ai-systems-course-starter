@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v10_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Вирішили перейти на нову версію бібліотеки.",
+    "expected": {
+      "item_type": "decision",
+      "urgency": "normal",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміново: Олена має виправити звіт до 2027-01-12.",
+    "expected": {
+      "item_type": "action_item",
+      "urgency": "high",
+      "owner": "Олена",
+      "due_date": "2027-01-12"
+    }
+  },
+  {
+    "id": "v10_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Критичний ризик: постачальник може зупинити сервіс.",
+    "expected": {
+      "item_type": "risk",
+      "urgency": "high",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Низький пріоритет: чи додавати темну тему?",
+    "expected": {
+      "item_type": "question",
+      "urgency": "low",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Ігор має підготувати опис API.",
+    "expected": {
+      "item_type": "action_item",
+      "urgency": "normal",
+      "owner": "Ігор",
+      "due_date": null
+    }
+  }
+]

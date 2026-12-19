@@ -1,0 +1,21 @@
+{
+  "title": "Протоколи нарад",
+  "enum_fields": {
+    "item_type": [
+      "decision",
+      "action_item",
+      "risk",
+      "question"
+    ],
+    "urgency": [
+      "low",
+      "normal",
+      "high"
+    ]
+  },
+  "optional_fields": {
+    "owner": "str: дослівно відповідальний",
+    "due_date": "str: дата YYYY-MM-DD"
+  },
+  "rules": "Один пункт: рішення, конкретне завдання, ризик або відкрите питання. Терміново — high; низький пріоритет — low; без маркера — normal. Власник лише явно призначений."
+}

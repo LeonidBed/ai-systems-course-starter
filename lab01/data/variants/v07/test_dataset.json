@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v07_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Обов'язково підключити Jira через OAuth 2.0.",
+    "expected": {
+      "aspect": "integration",
+      "strictness": "mandatory",
+      "external_system": "Jira",
+      "standard_ref": "OAuth 2.0"
+    }
+  },
+  {
+    "id": "v07_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Рекомендовано індексувати колонки пошуку.",
+    "expected": {
+      "aspect": "data_storage",
+      "strictness": "recommended",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Організація використовує ISO 27001; це опис контексту.",
+    "expected": {
+      "aspect": "compliance",
+      "strictness": "informational",
+      "external_system": null,
+      "standard_ref": "ISO 27001"
+    }
+  },
+  {
+    "id": "v07_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Рекомендовано розділити UI та бізнес-логіку.",
+    "expected": {
+      "aspect": "architecture",
+      "strictness": "recommended",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Наразі повідомлення надходять до Slack.",
+    "expected": {
+      "aspect": "integration",
+      "strictness": "informational",
+      "external_system": "Slack",
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Система повинна зберігати журнал змін у БД.",
+    "expected": {
+      "aspect": "data_storage",
+      "strictness": "mandatory",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Рекомендовано дотримуватися ISO 27001.",
+    "expected": {
+      "aspect": "compliance",
+      "strictness": "recommended",
+      "external_system": null,
+      "standard_ref": "ISO 27001"
+    }
+  },
+  {
+    "id": "v07_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Обов'язково відокремити доменний шар від UI.",
+    "expected": {
+      "aspect": "architecture",
+      "strictness": "mandatory",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Рекомендовано синхронізувати GitHub через REST.",
+    "expected": {
+      "aspect": "integration",
+      "strictness": "recommended",
+      "external_system": "GitHub",
+      "standard_ref": "REST"
+    }
+  },
+  {
+    "id": "v07_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Архівні записи лежать у сховищі; вимог не висунуто.",
+    "expected": {
+      "aspect": "data_storage",
+      "strictness": "informational",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "має відповідати GDPR, обов'язково.",
+    "expected": {
+      "aspect": "compliance",
+      "strictness": "mandatory",
+      "external_system": null,
+      "standard_ref": "GDPR"
+    }
+  },
+  {
+    "id": "v07_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Компоненти нині спілкуються через внутрішні інтерфейси.",
+    "expected": {
+      "aspect": "architecture",
+      "strictness": "informational",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Обов'язково інтегрувати сповіщення з Teams.",
+    "expected": {
+      "aspect": "integration",
+      "strictness": "mandatory",
+      "external_system": "Teams",
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Рекомендовано окрему таблицю історії.",
+    "expected": {
+      "aspect": "data_storage",
+      "strictness": "recommended",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Для контексту: організація вже застосовує PCI DSS.",
+    "expected": {
+      "aspect": "compliance",
+      "strictness": "informational",
+      "external_system": null,
+      "standard_ref": "PCI DSS"
+    }
+  }
+]

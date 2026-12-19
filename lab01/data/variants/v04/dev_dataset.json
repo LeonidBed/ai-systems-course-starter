@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v04_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Android v2.1.0 постійно вилітає.",
+    "expected": {
+      "sentiment": "negative",
+      "topic": "stability",
+      "app_version": "2.1.0",
+      "platform": "android"
+    }
+  },
+  {
+    "id": "v04_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На iOS інтерфейс дуже зручний.",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "usability",
+      "app_version": null,
+      "platform": "ios"
+    }
+  },
+  {
+    "id": "v04_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підписка коштує 5 євро на місяць.",
+    "expected": {
+      "sentiment": "neutral",
+      "topic": "pricing",
+      "app_version": null,
+      "platform": null
+    }
+  },
+  {
+    "id": "v04_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Веб v3.0.0: експорт чудовий.",
+    "expected": {
+      "sentiment": "positive",
+      "topic": "features",
+      "app_version": "3.0.0",
+      "platform": "web"
+    }
+  },
+  {
+    "id": "v04_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Застосунок перезапускається після оновлення.",
+    "expected": {
+      "sentiment": "neutral",
+      "topic": "stability",
+      "app_version": null,
+      "platform": null
+    }
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v06_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "local: ізольовано викликати calculateTotal з валідними даними.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "positive",
+      "test_env": "local",
+      "target_endpoint": "calculateTotal"
+    }
+  },
+  {
+    "id": "v06_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "staging: сервіс і БД, POST /api/pay при відмові БД має повернути помилку.",
+    "expected": {
+      "test_level": "integration",
+      "scenario_type": "negative",
+      "test_env": "staging",
+      "target_endpoint": "/api/pay"
+    }
+  },
+  {
+    "id": "v06_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "prod_like: повний шлях замовлення з кошиком на максимальній місткості.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "boundary",
+      "test_env": "prod_like",
+      "target_endpoint": null
+    }
+  },
+  {
+    "id": "v06_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Ізольована функція validateName: перевірити порожній рядок.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "boundary",
+      "test_env": null,
+      "target_endpoint": "validateName"
+    }
+  },
+  {
+    "id": "v06_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Від входу до завершення покупки успішно.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "positive",
+      "test_env": null,
+      "target_endpoint": null
+    }
+  }
+]

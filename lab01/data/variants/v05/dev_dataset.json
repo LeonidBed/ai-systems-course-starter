@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v05_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Додати фільтр у компонент Catalog до 2027-01-15; тільки цей компонент.",
+    "expected": {
+      "change_type": "new_feature",
+      "impact": "local",
+      "target_component": "Catalog",
+      "deadline": "2027-01-15"
+    }
+  },
+  {
+    "id": "v05_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Змінити формат подій компонента Orders; узгоджено з Billing, сумісність збережено.",
+    "expected": {
+      "change_type": "modification",
+      "impact": "cross_service",
+      "target_component": "Orders",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Вилучити старий метод компонента API до 2027-02-01; клієнти мають змінити код.",
+    "expected": {
+      "change_type": "deprecation",
+      "impact": "breaking",
+      "target_component": "API",
+      "deadline": "2027-02-01"
+    }
+  },
+  {
+    "id": "v05_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміново виправити помилку тексту в одному модулі.",
+    "expected": {
+      "change_type": "hotfix",
+      "impact": "local",
+      "target_component": null,
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Змінити існуючу кнопку, вплив локальний.",
+    "expected": {
+      "change_type": "modification",
+      "impact": "local",
+      "target_component": null,
+      "deadline": null
+    }
+  }
+]

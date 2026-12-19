@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v09_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Junior Frontend, office, 0–1 рік досвіду.",
+    "expected": {
+      "role_family": "frontend",
+      "seniority": "junior",
+      "work_format": "office",
+      "min_years_exp": 0
+    }
+  },
+  {
+    "id": "v09_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "ML engineer, 3-4 роки досвіду, формат не задано.",
+    "expected": {
+      "role_family": "data_ai",
+      "seniority": "middle",
+      "work_format": null,
+      "min_years_exp": 3
+    }
+  },
+  {
+    "id": "v09_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Senior DevOps, remote, від 5 років.",
+    "expected": {
+      "role_family": "devops",
+      "seniority": "senior",
+      "work_format": "remote",
+      "min_years_exp": 5
+    }
+  },
+  {
+    "id": "v09_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Lead Backend, hybrid, стаж не визначено.",
+    "expected": {
+      "role_family": "backend",
+      "seniority": "lead",
+      "work_format": "hybrid",
+      "min_years_exp": null
+    }
+  },
+  {
+    "id": "v09_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Frontend Engineer, досвід 6 років.",
+    "expected": {
+      "role_family": "frontend",
+      "seniority": "senior",
+      "work_format": null,
+      "min_years_exp": 6
+    }
+  },
+  {
+    "id": "v09_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Junior Data Scientist, remote, від 1 року.",
+    "expected": {
+      "role_family": "data_ai",
+      "seniority": "junior",
+      "work_format": "remote",
+      "min_years_exp": 1
+    }
+  },
+  {
+    "id": "v09_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Middle DevOps, office, 2–3 роки.",
+    "expected": {
+      "role_family": "devops",
+      "seniority": "middle",
+      "work_format": "office",
+      "min_years_exp": 2
+    }
+  },
+  {
+    "id": "v09_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Senior Backend, remote, мінімум 7 років.",
+    "expected": {
+      "role_family": "backend",
+      "seniority": "senior",
+      "work_format": "remote",
+      "min_years_exp": 7
+    }
+  },
+  {
+    "id": "v09_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Lead Frontend. Решта вимог відсутня.",
+    "expected": {
+      "role_family": "frontend",
+      "seniority": "lead",
+      "work_format": null,
+      "min_years_exp": null
+    }
+  },
+  {
+    "id": "v09_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Senior Data Engineer, hybrid. Роки не уточнено.",
+    "expected": {
+      "role_family": "data_ai",
+      "seniority": "senior",
+      "work_format": "hybrid",
+      "min_years_exp": null
+    }
+  },
+  {
+    "id": "v09_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "devops engineer, стаж 1 рік.",
+    "expected": {
+      "role_family": "devops",
+      "seniority": "junior",
+      "work_format": null,
+      "min_years_exp": 1
+    }
+  },
+  {
+    "id": "v09_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Middle Backend, hybrid, 2–4 роки.",
+    "expected": {
+      "role_family": "backend",
+      "seniority": "middle",
+      "work_format": "hybrid",
+      "min_years_exp": 2
+    }
+  },
+  {
+    "id": "v09_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Middle Frontend, remote, 4 роки.",
+    "expected": {
+      "role_family": "frontend",
+      "seniority": "middle",
+      "work_format": "remote",
+      "min_years_exp": 4
+    }
+  },
+  {
+    "id": "v09_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Lead AI Engineer, office, від 5 років.",
+    "expected": {
+      "role_family": "data_ai",
+      "seniority": "lead",
+      "work_format": "office",
+      "min_years_exp": 5
+    }
+  },
+  {
+    "id": "v09_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Lead DevOps, remote, без вказаного стажу.",
+    "expected": {
+      "role_family": "devops",
+      "seniority": "lead",
+      "work_format": "remote",
+      "min_years_exp": null
+    }
+  }
+]

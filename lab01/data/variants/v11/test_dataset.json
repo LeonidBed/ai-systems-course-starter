@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v11_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Хмарна освітня платформа, інтеграція Zoom.",
+    "expected": {
+      "domain": "edtech",
+      "deployment": "saas_cloud",
+      "primary_integration": "Zoom",
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Інструмент CI для хмари й локального сервера; GitHub; MIT.",
+    "expected": {
+      "domain": "devtools",
+      "deployment": "hybrid",
+      "primary_integration": "GitHub",
+      "license_type": "open_source"
+    }
+  },
+  {
+    "id": "v11_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Автономний застосунок каталогу магазину для ПК; пропрієтарний.",
+    "expected": {
+      "domain": "ecommerce",
+      "deployment": "desktop_mobile",
+      "primary_integration": null,
+      "license_type": "proprietary"
+    }
+  },
+  {
+    "id": "v11_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Система обліку платежів на власному сервері.",
+    "expected": {
+      "domain": "fintech",
+      "deployment": "on_premise",
+      "primary_integration": null,
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Автономний мобільний застосунок для флешкарток, GPL.",
+    "expected": {
+      "domain": "edtech",
+      "deployment": "desktop_mobile",
+      "primary_integration": null,
+      "license_type": "open_source"
+    }
+  },
+  {
+    "id": "v11_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "SaaS для розробників, інтеграція Jira.",
+    "expected": {
+      "domain": "devtools",
+      "deployment": "saas_cloud",
+      "primary_integration": "Jira",
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Платформа продажів доступна як хмара і власний сервер; Stripe; пропрієтарна.",
+    "expected": {
+      "domain": "ecommerce",
+      "deployment": "hybrid",
+      "primary_integration": "Stripe",
+      "license_type": "proprietary"
+    }
+  },
+  {
+    "id": "v11_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Платежі, cloud та on-premise; вихідний код доступний з обмеженням комерційного використання.",
+    "expected": {
+      "domain": "fintech",
+      "deployment": "hybrid",
+      "primary_integration": null,
+      "license_type": "source_available"
+    }
+  },
+  {
+    "id": "v11_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "LMS встановлюється на сервері університету.",
+    "expected": {
+      "domain": "edtech",
+      "deployment": "on_premise",
+      "primary_integration": null,
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Локальний редактор коду, Apache 2.0, без сервера.",
+    "expected": {
+      "domain": "devtools",
+      "deployment": "desktop_mobile",
+      "primary_integration": null,
+      "license_type": "open_source"
+    }
+  },
+  {
+    "id": "v11_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "хмарний маркетплейс. freemium, ліцензія не вказана.",
+    "expected": {
+      "domain": "ecommerce",
+      "deployment": "saas_cloud",
+      "primary_integration": null,
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Хмарна система рахунків, інтеграція Stripe.",
+    "expected": {
+      "domain": "fintech",
+      "deployment": "saas_cloud",
+      "primary_integration": "Stripe",
+      "license_type": null
+    }
+  },
+  {
+    "id": "v11_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Навчальна система для хмари та власного сервера, закрита ліцензія.",
+    "expected": {
+      "domain": "edtech",
+      "deployment": "hybrid",
+      "primary_integration": null,
+      "license_type": "proprietary"
+    }
+  },
+  {
+    "id": "v11_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Система CI встановлюється на сервері організації, MIT.",
+    "expected": {
+      "domain": "devtools",
+      "deployment": "on_premise",
+      "primary_integration": null,
+      "license_type": "open_source"
+    }
+  },
+  {
+    "id": "v11_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Сервер магазину локально; код доступний з обмеженнями використання.",
+    "expected": {
+      "domain": "ecommerce",
+      "deployment": "on_premise",
+      "primary_integration": null,
+      "license_type": "source_available"
+    }
+  }
+]

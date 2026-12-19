@@ -1,0 +1,242 @@
+[
+  {
+    "id": "demo_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На екрані «Оплата» гроші зникли після списання, замовлення не створено.",
+    "expected": {
+      "category": "billing",
+      "priority": "critical",
+      "error_code": null,
+      "affected_module": "Оплата"
+    }
+  },
+  {
+    "id": "demo_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Не можу увійти. ERR_AUTH_04 на екрані «Вхід», альтернативного входу нема.",
+    "expected": {
+      "category": "account_access",
+      "priority": "high",
+      "error_code": "ERR_AUTH_04",
+      "affected_module": "Вхід"
+    }
+  },
+  {
+    "id": "demo_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Модуль «Пошук» іноді видає HTTP 504, повторний пошук працює.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "medium",
+      "error_code": "HTTP 504",
+      "affected_module": "Пошук"
+    }
+  },
+  {
+    "id": "demo_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Було б добре додати експорт у CSV.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Підписка не оновилася одразу, але доступ до сервісу збережено.",
+    "expected": {
+      "category": "billing",
+      "priority": "medium",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Весь сервіс недоступний усім користувачам, HTTP 503.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "critical",
+      "error_code": "HTTP 503",
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Пароль збився, але через одноразовий код увійти вдалося.",
+    "expected": {
+      "category": "account_access",
+      "priority": "medium",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Додайте аватарки на екран «Профіль». Зараз усе працює.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": "Профіль"
+    }
+  },
+  {
+    "id": "demo_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На екрані «Кошик» не можу завершити платіж: ERR_PAY. Іншого способу нема.",
+    "expected": {
+      "category": "billing",
+      "priority": "high",
+      "error_code": "ERR_PAY",
+      "affected_module": "Кошик"
+    }
+  },
+  {
+    "id": "demo_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "В модулі «Меню» косметична проблема: шрифт сірий.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": "Меню"
+    }
+  },
+  {
+    "id": "demo_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Після оновлення ніхто не може увійти, весь сервіс недоступний. ERR_LOGIN.",
+    "expected": {
+      "category": "account_access",
+      "priority": "critical",
+      "error_code": "ERR_LOGIN",
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Хочу сортування за датою; це не помилка, просто побажання.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Під час повернення гроші зникли, баланс зменшився. ERR_REFUND.",
+    "expected": {
+      "category": "billing",
+      "priority": "critical",
+      "error_code": "ERR_REFUND",
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Модуль «Звіти» не генерує звіт; ключову роботу виконати неможливо, обходу немає.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "high",
+      "error_code": null,
+      "affected_module": "Звіти"
+    }
+  },
+  {
+    "id": "demo_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "HTTP 401 при першій авторизації; після повтору увійшов.",
+    "expected": {
+      "category": "account_access",
+      "priority": "medium",
+      "error_code": "HTTP 401",
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_16",
+    "source": "student",
+    "difficulty": "edge_case",
+    "input_text": "Пошук лагить час від часу, але через перезавантаження все знаходиться. Коду нема.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "medium",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_17",
+    "source": "student",
+    "difficulty": "edge_case",
+    "input_text": "Екран «Платежі» завис на підтвердженні, оплатити іншим способом не можна.",
+    "expected": {
+      "category": "billing",
+      "priority": "high",
+      "error_code": null,
+      "affected_module": "Платежі"
+    }
+  },
+  {
+    "id": "demo_test_18",
+    "source": "student",
+    "difficulty": "edge_case",
+    "input_text": "Пропоную кнопку «Завантажити все». Наразі наявні функції працюють.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_19",
+    "source": "student",
+    "difficulty": "edge_case",
+    "input_text": "Ні один юзер не може зайти, сервіс недоступний усім. Не вигадуйте код.",
+    "expected": {
+      "category": "account_access",
+      "priority": "critical",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_test_20",
+    "source": "student",
+    "difficulty": "edge_case",
+    "input_text": "На екрані «Налаштування» невірний відступ, функції доступні.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": "Налаштування"
+    }
+  }
+]

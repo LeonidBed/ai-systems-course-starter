@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v10_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміново вирішили зупинити розгортання.",
+    "expected": {
+      "item_type": "decision",
+      "urgency": "high",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Питання: чи вистачить пам'яті? Рішення не прийнято.",
+    "expected": {
+      "item_type": "question",
+      "urgency": "normal",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Марія має підготувати тестовий набір до 2027-02-03.",
+    "expected": {
+      "item_type": "action_item",
+      "urgency": "normal",
+      "owner": "Марія",
+      "due_date": "2027-02-03"
+    }
+  },
+  {
+    "id": "v10_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Низький ризик: іконки можуть відрізнятися в браузерах.",
+    "expected": {
+      "item_type": "risk",
+      "urgency": "low",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Низький пріоритет: вирішили перейменувати внутрішній модуль.",
+    "expected": {
+      "item_type": "decision",
+      "urgency": "low",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміново Петро повинен перевірити доступ до 2027-01-30.",
+    "expected": {
+      "item_type": "action_item",
+      "urgency": "high",
+      "owner": "Петро",
+      "due_date": "2027-01-30"
+    }
+  },
+  {
+    "id": "v10_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Термінове відкрите питання: чи дозволено реліз?",
+    "expected": {
+      "item_type": "question",
+      "urgency": "high",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Є ризик недостатньої кількості тестових даних.",
+    "expected": {
+      "item_type": "risk",
+      "urgency": "normal",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Затвердили формат відповіді JSON, відповідального не визначили.",
+    "expected": {
+      "item_type": "decision",
+      "urgency": "normal",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Низький пріоритет: Анна доповнить опис.",
+    "expected": {
+      "item_type": "action_item",
+      "urgency": "low",
+      "owner": "Анна",
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "питання низького пріоритету: як назвати сторінку?",
+    "expected": {
+      "item_type": "question",
+      "urgency": "low",
+      "owner": null,
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Критичний ризик: можливе прострочення інтеграції. Відповідальний Олег.",
+    "expected": {
+      "item_type": "risk",
+      "urgency": "high",
+      "owner": "Олег",
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміново затвердили дату релізу 2027-03-10.",
+    "expected": {
+      "item_type": "decision",
+      "urgency": "high",
+      "owner": null,
+      "due_date": "2027-03-10"
+    }
+  },
+  {
+    "id": "v10_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Іван має оновити документацію до наступного понеділка.",
+    "expected": {
+      "item_type": "action_item",
+      "urgency": "normal",
+      "owner": "Іван",
+      "due_date": null
+    }
+  },
+  {
+    "id": "v10_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Залежність від зовнішнього сервісу може затримати виконання.",
+    "expected": {
+      "item_type": "risk",
+      "urgency": "normal",
+      "owner": null,
+      "due_date": null
+    }
+  }
+]

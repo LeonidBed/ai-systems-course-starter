@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v02_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Адміністратор (роль: адміністратор) повинен створювати записи.",
+    "expected": {
+      "req_type": "functional",
+      "priority": "must_have",
+      "actor": "адміністратор",
+      "target_metric": null
+    }
+  },
+  {
+    "id": "v02_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Рекомендовано: час відповіді < 200 ms.",
+    "expected": {
+      "req_type": "performance",
+      "priority": "should_have",
+      "actor": null,
+      "target_metric": "< 200 ms"
+    }
+  },
+  {
+    "id": "v02_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Роль: користувач. Обов'язково підтверджувати вхід другим фактором.",
+    "expected": {
+      "req_type": "security",
+      "priority": "must_have",
+      "actor": "користувач",
+      "target_metric": null
+    }
+  },
+  {
+    "id": "v02_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Бажано додати підказки до форми.",
+    "expected": {
+      "req_type": "usability",
+      "priority": "could_have",
+      "actor": null,
+      "target_metric": null
+    }
+  },
+  {
+    "id": "v02_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Система експортує звіт у CSV.",
+    "expected": {
+      "req_type": "functional",
+      "priority": "should_have",
+      "actor": null,
+      "target_metric": null
+    }
+  }
+]

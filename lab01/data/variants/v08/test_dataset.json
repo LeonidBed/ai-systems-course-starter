@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v08_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підтверджено витік тестових даних з test-db, виробничі дані не зачеплено.",
+    "expected": {
+      "category": "data_leak",
+      "threat_level": "high",
+      "affected_asset": "test-db",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "підозрілий лист mail.example.invalid; перевірка не виявила впливу.",
+    "expected": {
+      "category": "phishing",
+      "threat_level": "low",
+      "affected_asset": null,
+      "source_ip_or_domain": "mail.example.invalid"
+    }
+  },
+  {
+    "id": "v08_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Захист заблокував шкідливий файл на laptop до запуску.",
+    "expected": {
+      "category": "malware",
+      "threat_level": "medium",
+      "affected_asset": "laptop",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підтверджено компрометацію привілейованого admin-account, джерело 192.0.2.17.",
+    "expected": {
+      "category": "unauthorized_access",
+      "threat_level": "critical",
+      "affected_asset": "admin-account",
+      "source_ip_or_domain": "192.0.2.17"
+    }
+  },
+  {
+    "id": "v08_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Підозра на витік, ознак передачі даних не виявлено.",
+    "expected": {
+      "category": "data_leak",
+      "threat_level": "low",
+      "affected_asset": null,
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На mailbox фільтр заблокував фішинговий лист.",
+    "expected": {
+      "category": "phishing",
+      "threat_level": "medium",
+      "affected_asset": "mailbox",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підтверджено сторонній доступ до test-account, не адміністратор.",
+    "expected": {
+      "category": "unauthorized_access",
+      "threat_level": "high",
+      "affected_asset": "test-account",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Шкідлива програма підтверджено скомпрометувала prod-db; витік не встановлено.",
+    "expected": {
+      "category": "malware",
+      "threat_level": "critical",
+      "affected_asset": "prod-db",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Спробу витоку з backup заблоковано до передачі.",
+    "expected": {
+      "category": "data_leak",
+      "threat_level": "medium",
+      "affected_asset": "backup",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підозра на фішинг, без підтвердженого впливу.",
+    "expected": {
+      "category": "phishing",
+      "threat_level": "low",
+      "affected_asset": null,
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "підозрілий файл, ознак виконання не знайдено.",
+    "expected": {
+      "category": "malware",
+      "threat_level": "low",
+      "affected_asset": null,
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Спробу стороннього входу до portal з 198.51.100.4 заблоковано.",
+    "expected": {
+      "category": "unauthorized_access",
+      "threat_level": "medium",
+      "affected_asset": "portal",
+      "source_ip_or_domain": "198.51.100.4"
+    }
+  },
+  {
+    "id": "v08_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підтверджений витік виробничих даних prod-storage.",
+    "expected": {
+      "category": "data_leak",
+      "threat_level": "critical",
+      "affected_asset": "prod-storage",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "На sandbox підтверджено виконання шкідливого коду, prod не зачеплено.",
+    "expected": {
+      "category": "malware",
+      "threat_level": "high",
+      "affected_asset": "sandbox",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підозра на сторонній вхід, доказів доступу немає.",
+    "expected": {
+      "category": "unauthorized_access",
+      "threat_level": "low",
+      "affected_asset": null,
+      "source_ip_or_domain": null
+    }
+  }
+]

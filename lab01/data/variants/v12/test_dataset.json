@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v12_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "POST /messages, Bearer token, 60 req/min.",
+    "expected": {
+      "http_method": "POST",
+      "auth_type": "bearer_oauth",
+      "rate_limit": "60 req/min",
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "GET /health, public без авторизації; rate limit не описано.",
+    "expected": {
+      "http_method": "GET",
+      "auth_type": "none",
+      "rate_limit": null,
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "DELETE /legacy, X-API-Key, 10 req/min, deprecated.",
+    "expected": {
+      "http_method": "DELETE",
+      "auth_type": "api_key",
+      "rate_limit": "10 req/min",
+      "deprecated": true
+    }
+  },
+  {
+    "id": "v12_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "PATCH /profile, Basic Auth, явно актуальний.",
+    "expected": {
+      "http_method": "PATCH",
+      "auth_type": "basic",
+      "rate_limit": null,
+      "deprecated": false
+    }
+  },
+  {
+    "id": "v12_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "GET /reports, OAuth Bearer, 100 req/min.",
+    "expected": {
+      "http_method": "GET",
+      "auth_type": "bearer_oauth",
+      "rate_limit": "100 req/min",
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "POST /login-check, Basic authentication.",
+    "expected": {
+      "http_method": "POST",
+      "auth_type": "basic",
+      "rate_limit": null,
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "DELETE /demo, публічний без авторизації, застарілий.",
+    "expected": {
+      "http_method": "DELETE",
+      "auth_type": "none",
+      "rate_limit": null,
+      "deprecated": true
+    }
+  },
+  {
+    "id": "v12_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "PATCH /item, API key, 50 req/min.",
+    "expected": {
+      "http_method": "PATCH",
+      "auth_type": "api_key",
+      "rate_limit": "50 req/min",
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "GET /metrics, Basic Auth, актуальний.",
+    "expected": {
+      "http_method": "GET",
+      "auth_type": "basic",
+      "rate_limit": null,
+      "deprecated": false
+    }
+  },
+  {
+    "id": "v12_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "POST /feedback, без авторизації, 5 req/min.",
+    "expected": {
+      "http_method": "POST",
+      "auth_type": "none",
+      "rate_limit": "5 req/min",
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "DELETE /file; bearer token. Інші дані відсутні.",
+    "expected": {
+      "http_method": "DELETE",
+      "auth_type": "bearer_oauth",
+      "rate_limit": null,
+      "deprecated": null
+    }
+  },
+  {
+    "id": "v12_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "PATCH /demo, публічний без авторизації, актуальний.",
+    "expected": {
+      "http_method": "PATCH",
+      "auth_type": "none",
+      "rate_limit": null,
+      "deprecated": false
+    }
+  },
+  {
+    "id": "v12_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "GET /v1/stats, API-ключ, 1000 req/h, застарілий.",
+    "expected": {
+      "http_method": "GET",
+      "auth_type": "api_key",
+      "rate_limit": "1000 req/h",
+      "deprecated": true
+    }
+  },
+  {
+    "id": "v12_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "POST /v2/tasks, Bearer OAuth, явно актуальний.",
+    "expected": {
+      "http_method": "POST",
+      "auth_type": "bearer_oauth",
+      "rate_limit": null,
+      "deprecated": false
+    }
+  },
+  {
+    "id": "v12_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "PATCH /old, Basic Auth, 20 req/min, deprecated.",
+    "expected": {
+      "http_method": "PATCH",
+      "auth_type": "basic",
+      "rate_limit": "20 req/min",
+      "deprecated": true
+    }
+  }
+]

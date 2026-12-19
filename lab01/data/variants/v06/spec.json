@@ -1,0 +1,20 @@
+{
+  "title": "Тестові сценарії",
+  "enum_fields": {
+    "test_level": [
+      "unit",
+      "integration",
+      "e2e"
+    ],
+    "scenario_type": [
+      "positive",
+      "negative",
+      "boundary"
+    ]
+  },
+  "optional_fields": {
+    "test_env": "enum: local staging prod_like",
+    "target_endpoint": "str: шлях або ім’я функції"
+  },
+  "rules": "Рівень за охопленням: ізольована функція unit, взаємодія модулів integration, повний шлях e2e. boundary має пріоритет над negative/positive; середовище лише явно назване."
+}

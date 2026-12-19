@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v09_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Junior Backend; remote; від 1 року.",
+    "expected": {
+      "role_family": "backend",
+      "seniority": "junior",
+      "work_format": "remote",
+      "min_years_exp": 1
+    }
+  },
+  {
+    "id": "v09_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Middle Frontend, hybrid, 3–5 років.",
+    "expected": {
+      "role_family": "frontend",
+      "seniority": "middle",
+      "work_format": "hybrid",
+      "min_years_exp": 3
+    }
+  },
+  {
+    "id": "v09_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Senior ML Engineer, office, від 5 років.",
+    "expected": {
+      "role_family": "data_ai",
+      "seniority": "senior",
+      "work_format": "office",
+      "min_years_exp": 5
+    }
+  },
+  {
+    "id": "v09_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Lead DevOps Engineer. Формат і стаж не вказано.",
+    "expected": {
+      "role_family": "devops",
+      "seniority": "lead",
+      "work_format": null,
+      "min_years_exp": null
+    }
+  },
+  {
+    "id": "v09_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Backend Engineer, 2 роки досвіду.",
+    "expected": {
+      "role_family": "backend",
+      "seniority": "middle",
+      "work_format": null,
+      "min_years_exp": 2
+    }
+  }
+]

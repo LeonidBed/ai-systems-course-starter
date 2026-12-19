@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v01_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "v2.4.1, модуль Checkout: оформити замовлення неможливо, інші функції доступні.",
+    "expected": {
+      "bug_type": "functional",
+      "severity": "high",
+      "version": "2.4.1",
+      "component": "Checkout"
+    }
+  },
+  {
+    "id": "v01_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "У модулі Menu текст обрізано, дії працюють.",
+    "expected": {
+      "bug_type": "ui_ux",
+      "severity": "low",
+      "version": null,
+      "component": "Menu"
+    }
+  },
+  {
+    "id": "v01_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Версія 1.2.0: звіт відкривається 10 с замість 2, робота повільна.",
+    "expected": {
+      "bug_type": "performance",
+      "severity": "medium",
+      "version": "1.2.0",
+      "component": null
+    }
+  },
+  {
+    "id": "v01_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Модуль Auth пропускає всіх без перевірки; експлуатацію зупинено.",
+    "expected": {
+      "bug_type": "security",
+      "severity": "blocker",
+      "version": null,
+      "component": "Auth"
+    }
+  },
+  {
+    "id": "v01_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Застосунок падає одразу після запуску, працювати неможливо.",
+    "expected": {
+      "bug_type": "functional",
+      "severity": "blocker",
+      "version": null,
+      "component": null
+    }
+  }
+]

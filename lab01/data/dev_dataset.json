@@ -1,0 +1,62 @@
+[
+  {
+    "id": "demo_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На екрані «Оплата» HTTP 402; інший спосіб платежу працює.",
+    "expected": {
+      "category": "billing",
+      "priority": "medium",
+      "error_code": "HTTP 402",
+      "affected_module": "Оплата"
+    }
+  },
+  {
+    "id": "demo_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Модуль «Редактор» не зберігає документи, помилка ERR_SAVE; обходу немає.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "high",
+      "error_code": "ERR_SAVE",
+      "affected_module": "Редактор"
+    }
+  },
+  {
+    "id": "demo_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Екран «Вхід» не пускає нікого, весь сервіс недоступний усім.",
+    "expected": {
+      "category": "account_access",
+      "priority": "critical",
+      "error_code": null,
+      "affected_module": "Вхід"
+    }
+  },
+  {
+    "id": "demo_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Додайте, будь ласка, темну тему.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": null
+    }
+  },
+  {
+    "id": "demo_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На екрані «Каталог» іконка зміщена, усе працює.",
+    "expected": {
+      "category": "technical_bug",
+      "priority": "low",
+      "error_code": null,
+      "affected_module": "Каталог"
+    }
+  }
+]

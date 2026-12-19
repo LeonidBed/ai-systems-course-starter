@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v06_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "local: перевірити взаємодію API /api/users із БД для валідного запиту.",
+    "expected": {
+      "test_level": "integration",
+      "scenario_type": "positive",
+      "test_env": "local",
+      "target_endpoint": "/api/users"
+    }
+  },
+  {
+    "id": "v06_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Ізольований parseDate має відхилити malformed дату.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "negative",
+      "test_env": null,
+      "target_endpoint": "parseDate"
+    }
+  },
+  {
+    "id": "v06_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "staging: увесь сценарій входу з недійсним паролем, очікувана відмова.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "negative",
+      "test_env": "staging",
+      "target_endpoint": null
+    }
+  },
+  {
+    "id": "v06_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "API /api/upload і сховище: файл рівно максимального розміру.",
+    "expected": {
+      "test_level": "integration",
+      "scenario_type": "boundary",
+      "test_env": null,
+      "target_endpoint": "/api/upload"
+    }
+  },
+  {
+    "id": "v06_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "local: ізольований sumItems повертає коректну суму.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "positive",
+      "test_env": "local",
+      "target_endpoint": "sumItems"
+    }
+  },
+  {
+    "id": "v06_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "prod_like: повний шлях покупки, рівно максимальна кількість товарів.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "boundary",
+      "test_env": "prod_like",
+      "target_endpoint": null
+    }
+  },
+  {
+    "id": "v06_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "staging: API /api/orders і БД, симулювати недоступність БД.",
+    "expected": {
+      "test_level": "integration",
+      "scenario_type": "negative",
+      "test_env": "staging",
+      "target_endpoint": "/api/orders"
+    }
+  },
+  {
+    "id": "v06_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "ізольований validateAge: значення на межі 0.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "boundary",
+      "test_env": null,
+      "target_endpoint": "validateAge"
+    }
+  },
+  {
+    "id": "v06_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "staging: користувач успішно проходить від реєстрації до замовлення.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "positive",
+      "test_env": "staging",
+      "target_endpoint": null
+    }
+  },
+  {
+    "id": "v06_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Перевірити API /api/search і пошуковий сервіс разом.",
+    "expected": {
+      "test_level": "integration",
+      "scenario_type": "positive",
+      "test_env": null,
+      "target_endpoint": "/api/search"
+    }
+  },
+  {
+    "id": "v06_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "local: isolated parseId з нечисловим ID повинен відхилити.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "negative",
+      "test_env": "local",
+      "target_endpoint": "parseId"
+    }
+  },
+  {
+    "id": "v06_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "prod_like: повний checkout з відхиленим платежем.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "negative",
+      "test_env": "prod_like",
+      "target_endpoint": null
+    }
+  },
+  {
+    "id": "v06_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "local: API /api/items і БД, максимальний ліміт сторінки.",
+    "expected": {
+      "test_level": "integration",
+      "scenario_type": "boundary",
+      "test_env": "local",
+      "target_endpoint": "/api/items"
+    }
+  },
+  {
+    "id": "v06_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Окрема функція formatName на правильному імені.",
+    "expected": {
+      "test_level": "unit",
+      "scenario_type": "positive",
+      "test_env": null,
+      "target_endpoint": "formatName"
+    }
+  },
+  {
+    "id": "v06_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "staging: увесь шлях реєстрації з паролем рівно мінімальної довжини.",
+    "expected": {
+      "test_level": "e2e",
+      "scenario_type": "boundary",
+      "test_env": "staging",
+      "target_endpoint": null
+    }
+  }
+]
