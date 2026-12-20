@@ -1,0 +1,2 @@
+Workspace roles
+Workspace viewers can read records but cannot edit them. Workspace editors can update records. Only workspace owners can invite new members. Workspace owners can also perform all editor actions.

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "d1",
+    "type": "fact",
+    "question": "What is the CSV export limit?",
+    "facts": [
+      "5000 records per request"
+    ],
+    "evidence": [
+      {
+        "source": "guide.pdf",
+        "unit": "page:2",
+        "quote": "The CSV export is limited to 5000 records per request."
+      }
+    ]
+  },
+  {
+    "id": "d2",
+    "type": "paraphrase",
+    "question": "How long must I wait before repeating a failed sync?",
+    "facts": [
+      "Wait two minutes before retrying synchronization."
+    ],
+    "evidence": [
+      {
+        "source": "troubleshooting.md",
+        "unit": "body",
+        "quote": "Wait two minutes before retrying synchronization."
+      }
+    ]
+  },
+  {
+    "id": "d3",
+    "type": "multi",
+    "question": "Can workspace editors export data and invite members?",
+    "facts": [
+      "Editors can export CSV.",
+      "Only owners can invite new members."
+    ],
+    "evidence": [
+      {
+        "source": "guide.pdf",
+        "unit": "page:2",
+        "quote": "The export function is available to workspace editors."
+      },
+      {
+        "source": "roles.txt",
+        "unit": "body",
+        "quote": "Only workspace owners can invite new members."
+      }
+    ]
+  },
+  {
+    "id": "d4",
+    "type": "unanswerable",
+    "question": "What is the price of the Enterprise subscription?",
+    "facts": [],
+    "evidence": []
+  }
+]

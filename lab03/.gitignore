@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.gguf
+*.safetensors
+*.pt
+*.bin
+cache/
+results/demo*/
+results/dev*/
+results/test-old*/
+results/test-failed*/
