@@ -46,6 +46,14 @@ def config(label):
 def write_json(path, value):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
+def select_stability_cases(rows, final=False):
+    cases=[r for r in rows if r.get("source")=="student" and
+           r.get("difficulty")=="edge_case"]
+    if final and len(cases)!=5:
+        raise SystemExit(
+            f"Final stability protocol requires exactly 5 student edge_case cases; found {len(cases)}.")
+    return cases
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--split",choices=["dev","test"],default="dev")
@@ -64,10 +72,9 @@ def main():
             raise SystemExit("Final test requires 5 dev and 20 test cases (including exactly 5 student cases).")
         if set(r["id"] for r in data)&set(r["id"] for r in dev) or set(r["input_text"] for r in data)&set(r["input_text"] for r in dev):
             raise SystemExit("dev/test IDs and exact texts must not overlap")
-    # Select in dataset order before observing model outputs.
-    edge=[r for r in data if r.get("difficulty")=="edge_case"][:5] if args.split=="test" else []
-    if args.split=="test" and not args.allow_incomplete and len(edge)!=5:
-        raise SystemExit("Mark at least 5 test cases as edge_case for stability protocol.")
+    edge=select_stability_cases(data,final=not args.allow_incomplete) if args.split=="test" else []
+    if args.split=="test":
+        print("Stability case IDs: " + (", ".join(r["id"] for r in edge) or "none"),flush=True)
     out=Path("results")/args.split
     out.mkdir(parents=True,exist_ok=True)
     run_id=uuid.uuid4().hex[:12]
@@ -85,6 +92,8 @@ def main():
             "mode":c.mode,"temperature":c.temperature,
             "max_tokens":c.max_tokens,"timeout_sec":c.timeout,"seed":c.seed} for c in cfgs],
         **hardware()}
+    if args.split=="test" and not args.allow_incomplete:
+        metadata["stability_source"]="student"
     write_json(out/"run_metadata.json",metadata)
     for old in (out/"experiments.csv",out/"plots/metrics.png",out/"plots/quality_latency.png"):
         old.unlink(missing_ok=True)
