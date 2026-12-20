@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v01_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "У v2.5.0 модуль Cart неправильно обчислює знижку; інші покупки можливі.",
+    "expected": {
+      "bug_type": "functional",
+      "severity": "medium",
+      "version": "2.5.0",
+      "component": "Cart"
+    }
+  },
+  {
+    "id": "v01_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "іконка з'їхала на 2 px, усе клікається.",
+    "expected": {
+      "bug_type": "ui_ux",
+      "severity": "low",
+      "version": null,
+      "component": null
+    }
+  },
+  {
+    "id": "v01_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "v3.0.0: модуль Search відповідає 90 с і блокує ключовий пошук.",
+    "expected": {
+      "bug_type": "performance",
+      "severity": "high",
+      "version": "3.0.0",
+      "component": "Search"
+    }
+  },
+  {
+    "id": "v01_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Модуль Profile показує чужу адресу; функції працюють, ризик серйозний.",
+    "expected": {
+      "bug_type": "security",
+      "severity": "high",
+      "version": null,
+      "component": "Profile"
+    }
+  },
+  {
+    "id": "v01_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "v1.4.2: відкрити застосунок неможливо, аварійне завершення.",
+    "expected": {
+      "bug_type": "functional",
+      "severity": "blocker",
+      "version": "1.4.2",
+      "component": null
+    }
+  },
+  {
+    "id": "v01_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "v2.0.0 модуль Settings: текст перекриває підписи, складно читати, кнопки доступні.",
+    "expected": {
+      "bug_type": "ui_ux",
+      "severity": "medium",
+      "version": "2.0.0",
+      "component": "Settings"
+    }
+  },
+  {
+    "id": "v01_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На старті зайві 200 мс, робота не страждає.",
+    "expected": {
+      "bug_type": "performance",
+      "severity": "low",
+      "version": null,
+      "component": null
+    }
+  },
+  {
+    "id": "v01_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "v3.1.0 модуль Audit: надлишкові відомості у локальному журналі, доступ обмежений.",
+    "expected": {
+      "bug_type": "security",
+      "severity": "medium",
+      "version": "3.1.0",
+      "component": "Audit"
+    }
+  },
+  {
+    "id": "v01_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Модуль Export створює порожній файл; ключовий експорт недоступний.",
+    "expected": {
+      "bug_type": "functional",
+      "severity": "high",
+      "version": null,
+      "component": "Export"
+    }
+  },
+  {
+    "id": "v01_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Версія 1.3.0: колір заголовка неправильний, поведінка без змін.",
+    "expected": {
+      "bug_type": "ui_ux",
+      "severity": "low",
+      "version": "1.3.0",
+      "component": null
+    }
+  },
+  {
+    "id": "v01_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Модуль Sync споживає всю пам'ять, застосунок зависає, роботу зупинено.",
+    "expected": {
+      "bug_type": "performance",
+      "severity": "blocker",
+      "version": null,
+      "component": "Sync"
+    }
+  },
+  {
+    "id": "v01_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "v4.0.0 модуль Auth: неавторизовані користувачі мають повний доступ; сервіс зупинено.",
+    "expected": {
+      "bug_type": "security",
+      "severity": "blocker",
+      "version": "4.0.0",
+      "component": "Auth"
+    }
+  },
+  {
+    "id": "v01_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "не рахує одну зі знижок, інші операції доступні.",
+    "expected": {
+      "bug_type": "functional",
+      "severity": "medium",
+      "version": null,
+      "component": null
+    }
+  },
+  {
+    "id": "v01_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "v2.6.0 модуль Reports виконує звіт 15 с, решта функцій працює.",
+    "expected": {
+      "bug_type": "performance",
+      "severity": "medium",
+      "version": "2.6.0",
+      "component": "Reports"
+    }
+  },
+  {
+    "id": "v01_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Доступ до чужих документів відкрито; решта сервісу працює, загроза серйозна.",
+    "expected": {
+      "bug_type": "security",
+      "severity": "high",
+      "version": null,
+      "component": null
+    }
+  }
+]

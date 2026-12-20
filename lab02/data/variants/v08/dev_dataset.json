@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v08_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підозрілий лист з example.invalid, ніхто не відкривав.",
+    "expected": {
+      "category": "phishing",
+      "threat_level": "low",
+      "affected_asset": null,
+      "source_ip_or_domain": "example.invalid"
+    }
+  },
+  {
+    "id": "v08_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Заблоковано спробу входу до login з 192.0.2.7.",
+    "expected": {
+      "category": "unauthorized_access",
+      "threat_level": "medium",
+      "affected_asset": "login",
+      "source_ip_or_domain": "192.0.2.7"
+    }
+  },
+  {
+    "id": "v08_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "На workstation підтверджено шкідливу програму; ізольовано, prod не зачеплено.",
+    "expected": {
+      "category": "malware",
+      "threat_level": "high",
+      "affected_asset": "workstation",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Підтверджено витік виробничих даних з prod-db.",
+    "expected": {
+      "category": "data_leak",
+      "threat_level": "critical",
+      "affected_asset": "prod-db",
+      "source_ip_or_domain": null
+    }
+  },
+  {
+    "id": "v08_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Фільтр заблокував спробу фішингу.",
+    "expected": {
+      "category": "phishing",
+      "threat_level": "medium",
+      "affected_asset": null,
+      "source_ip_or_domain": null
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "title": "Вимоги до ПЗ",
+  "enum_fields": {
+    "req_type": [
+      "functional",
+      "performance",
+      "security",
+      "usability"
+    ],
+    "priority": [
+      "must_have",
+      "should_have",
+      "could_have"
+    ]
+  },
+  "optional_fields": {
+    "actor": "str: дослівна роль",
+    "target_metric": "str: дослівне числове обмеження"
+  },
+  "rules": "Тип за основною вимогою; повинна/обов’язково=must_have, рекомендовано=should_have, бажано=could_have. Без маркерів — should_have. Метрика лише з явним числовим обмеженням."
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v05_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміновий fix компонента Auth; старі клієнти перестануть працювати.",
+    "expected": {
+      "change_type": "hotfix",
+      "impact": "breaking",
+      "target_component": "Auth",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Додати звіти в компонент Reports і інтеграцію з Orders без порушення сумісності до наступної п'ятниці.",
+    "expected": {
+      "change_type": "new_feature",
+      "impact": "cross_service",
+      "target_component": "Reports",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Прибрати неактивну внутрішню функцію компонента UI до 2027-03-01; клієнти не зачіпаються.",
+    "expected": {
+      "change_type": "deprecation",
+      "impact": "local",
+      "target_component": "UI",
+      "deadline": "2027-03-01"
+    }
+  },
+  {
+    "id": "v05_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Змінити схему компонента Storage; потрібна міграція БД.",
+    "expected": {
+      "change_type": "modification",
+      "impact": "breaking",
+      "target_component": "Storage",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "нова кнопка збереження, один модуль, дату не визначено.",
+    "expected": {
+      "change_type": "new_feature",
+      "impact": "local",
+      "target_component": null,
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Терміново виправити компонент Payment та Billing до 2027-01-10, сумісно.",
+    "expected": {
+      "change_type": "hotfix",
+      "impact": "cross_service",
+      "target_component": "Payment",
+      "deadline": "2027-01-10"
+    }
+  },
+  {
+    "id": "v05_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Позначити старий логер компонента Logs застарілим у трьох сервісах, виклики залишаються сумісними.",
+    "expected": {
+      "change_type": "deprecation",
+      "impact": "cross_service",
+      "target_component": "Logs",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Змінити сортування компонента Search до 2027-04-02; інші сервіси не зачіпати.",
+    "expected": {
+      "change_type": "modification",
+      "impact": "local",
+      "target_component": "Search",
+      "deadline": "2027-04-02"
+    }
+  },
+  {
+    "id": "v05_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Додати нову схему відповіді компонента API, старі клієнти потребують змін.",
+    "expected": {
+      "change_type": "new_feature",
+      "impact": "breaking",
+      "target_component": "API",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "гарячий ремонт відступу в одному модулі.",
+    "expected": {
+      "change_type": "hotfix",
+      "impact": "local",
+      "target_component": null,
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Вилучити старий API; клієнтам потрібно переписати виклики, дата ще невідома.",
+    "expected": {
+      "change_type": "deprecation",
+      "impact": "breaking",
+      "target_component": null,
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Змінити існуючу синхронізацію компонента Sync та Store до 2027-04-21 без breaking changes.",
+    "expected": {
+      "change_type": "modification",
+      "impact": "cross_service",
+      "target_component": "Sync",
+      "deadline": "2027-04-21"
+    }
+  },
+  {
+    "id": "v05_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Додати CSV у компонент Export, інші сервіси без змін.",
+    "expected": {
+      "change_type": "new_feature",
+      "impact": "local",
+      "target_component": "Export",
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Термінове виправлення потребує несумісної міграції БД.",
+    "expected": {
+      "change_type": "hotfix",
+      "impact": "breaking",
+      "target_component": null,
+      "deadline": null
+    }
+  },
+  {
+    "id": "v05_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Позначити внутрішню функцію компонента Legacy застарілою; локальний вплив.",
+    "expected": {
+      "change_type": "deprecation",
+      "impact": "local",
+      "target_component": "Legacy",
+      "deadline": null
+    }
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "v03_test_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "ERROR service=identity: authentication failed 401.",
+    "expected": {
+      "log_level": "error",
+      "event_type": "auth",
+      "service_name": "identity",
+      "error_code": "401"
+    }
+  },
+  {
+    "id": "v03_test_02",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Мережевий таймаут, повторний запит успішний, код не записано.",
+    "expected": {
+      "log_level": "warning",
+      "event_type": "network",
+      "service_name": null,
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "INFO service=catalog: SQL транзакцію зафіксовано.",
+    "expected": {
+      "log_level": "info",
+      "event_type": "database",
+      "service_name": "catalog",
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "FATAL service=worker: SegmentationFault.",
+    "expected": {
+      "log_level": "fatal",
+      "event_type": "application",
+      "service_name": "worker",
+      "error_code": "SegmentationFault"
+    }
+  },
+  {
+    "id": "v03_test_05",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "WARN: пароль наближається до завершення строку дії.",
+    "expected": {
+      "log_level": "warning",
+      "event_type": "auth",
+      "service_name": null,
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_06",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "ERROR service=payments: запит БД не виконано DB_LOCK.",
+    "expected": {
+      "log_level": "error",
+      "event_type": "database",
+      "service_name": "payments",
+      "error_code": "DB_LOCK"
+    }
+  },
+  {
+    "id": "v03_test_07",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "INFO service=proxy: встановлено мережеве з'єднання.",
+    "expected": {
+      "log_level": "info",
+      "event_type": "network",
+      "service_name": "proxy",
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_08",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "FATAL: DB_PANIC, процес бази даних аварійно завершився.",
+    "expected": {
+      "log_level": "fatal",
+      "event_type": "database",
+      "service_name": null,
+      "error_code": "DB_PANIC"
+    }
+  },
+  {
+    "id": "v03_test_09",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "WARN service=report: тимчасове переповнення черги.",
+    "expected": {
+      "log_level": "warning",
+      "event_type": "application",
+      "service_name": "report",
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_10",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "ERROR: NullPointerException, обробник завершився помилкою.",
+    "expected": {
+      "log_level": "error",
+      "event_type": "application",
+      "service_name": null,
+      "error_code": "NullPointerException"
+    }
+  },
+  {
+    "id": "v03_test_11",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "Користувача успішно авторизовано. Без рівня та коду.",
+    "expected": {
+      "log_level": "info",
+      "event_type": "auth",
+      "service_name": null,
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_12",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "FATAL service=router: NET_DOWN, процес маршрутизації зупинено.",
+    "expected": {
+      "log_level": "fatal",
+      "event_type": "network",
+      "service_name": "router",
+      "error_code": "NET_DOWN"
+    }
+  },
+  {
+    "id": "v03_test_13",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "WARN: з'єднання з БД відновилося після повтору.",
+    "expected": {
+      "log_level": "warning",
+      "event_type": "database",
+      "service_name": null,
+      "error_code": null
+    }
+  },
+  {
+    "id": "v03_test_14",
+    "source": "base",
+    "difficulty": "edge_case",
+    "input_text": "ERROR service=edge: мережевий запит не виконано, 502.",
+    "expected": {
+      "log_level": "error",
+      "event_type": "network",
+      "service_name": "edge",
+      "error_code": "502"
+    }
+  },
+  {
+    "id": "v03_test_15",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "INFO service=scheduler: завдання виконано.",
+    "expected": {
+      "log_level": "info",
+      "event_type": "application",
+      "service_name": "scheduler",
+      "error_code": null
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "title": "Фрагменти технічного завдання",
+  "enum_fields": {
+    "aspect": [
+      "architecture",
+      "integration",
+      "data_storage",
+      "compliance"
+    ],
+    "strictness": [
+      "mandatory",
+      "recommended",
+      "informational"
+    ]
+  },
+  "optional_fields": {
+    "external_system": "str: явно названа зовнішня система",
+    "standard_ref": "str: дослівний стандарт/протокол"
+  },
+  "rules": "Головний предмет фрагмента. Повинен/обов'язково — mandatory; рекомендовано — recommended; опис без вимоги — informational."
+}

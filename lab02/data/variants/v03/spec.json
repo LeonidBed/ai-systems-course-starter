@@ -1,0 +1,22 @@
+{
+  "title": "Журнали подій",
+  "enum_fields": {
+    "log_level": [
+      "info",
+      "warning",
+      "error",
+      "fatal"
+    ],
+    "event_type": [
+      "auth",
+      "database",
+      "network",
+      "application"
+    ]
+  },
+  "optional_fields": {
+    "service_name": "str: назва service",
+    "error_code": "str: код або назва винятку"
+  },
+  "rules": "Явний рівень має перевагу; успіх info, відновлювана проблема warning, невдалий запит error, зупинка процесу fatal. Тип за джерелом події."
+}

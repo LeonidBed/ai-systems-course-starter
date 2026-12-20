@@ -1,0 +1,21 @@
+{
+  "title": "Заявки на зміни RFC",
+  "enum_fields": {
+    "change_type": [
+      "new_feature",
+      "modification",
+      "deprecation",
+      "hotfix"
+    ],
+    "impact": [
+      "local",
+      "cross_service",
+      "breaking"
+    ]
+  },
+  "optional_fields": {
+    "target_component": "str: дослівний модуль",
+    "deadline": "str: дата YYYY-MM-DD"
+  },
+  "rules": "hotfix — термінове виправлення; deprecation — вилучення/застарілість; new_feature — нова функція; modification — зміна наявної. breaking > cross_service > local. Відносна дата — null."
+}

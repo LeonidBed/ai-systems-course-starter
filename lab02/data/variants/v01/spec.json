@@ -1,0 +1,22 @@
+{
+  "title": "Дефекти ПЗ",
+  "enum_fields": {
+    "bug_type": [
+      "functional",
+      "ui_ux",
+      "performance",
+      "security"
+    ],
+    "severity": [
+      "low",
+      "medium",
+      "high",
+      "blocker"
+    ]
+  },
+  "optional_fields": {
+    "version": "str: номер версії без v",
+    "component": "str: назва модуля"
+  },
+  "rules": "security > functional > performance > ui_ux для змішаних дефектів. blocker — роботу неможливо продовжити; high — ключова функція втрачена; medium — частковий вплив; low — косметика/незначний вплив."
+}

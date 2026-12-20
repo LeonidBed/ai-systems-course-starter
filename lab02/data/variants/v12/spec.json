@@ -1,0 +1,22 @@
+{
+  "title": "Фрагменти API-документації",
+  "enum_fields": {
+    "http_method": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "auth_type": [
+      "none",
+      "api_key",
+      "bearer_oauth",
+      "basic"
+    ]
+  },
+  "optional_fields": {
+    "rate_limit": "str: дослівний ліміт",
+    "deprecated": "bool: true застарілий, false явно актуальний, null не згадано"
+  },
+  "rules": "Корпус містить лише чотири вказані HTTP-методи; unauthenticated лише за явної згадки. Не трактувати відсутність згадки застарілості як false."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "v07_dev_01",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Система повинна використовувати модульну архітектуру.",
+    "expected": {
+      "aspect": "architecture",
+      "strictness": "mandatory",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_dev_02",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Рекомендовано інтеграцію зі Stripe через REST.",
+    "expected": {
+      "aspect": "integration",
+      "strictness": "recommended",
+      "external_system": "Stripe",
+      "standard_ref": "REST"
+    }
+  },
+  {
+    "id": "v07_dev_03",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Зараз дані зберігаються в локальній БД.",
+    "expected": {
+      "aspect": "data_storage",
+      "strictness": "informational",
+      "external_system": null,
+      "standard_ref": null
+    }
+  },
+  {
+    "id": "v07_dev_04",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Обов'язково забезпечити відповідність GDPR.",
+    "expected": {
+      "aspect": "compliance",
+      "strictness": "mandatory",
+      "external_system": null,
+      "standard_ref": "GDPR"
+    }
+  },
+  {
+    "id": "v07_dev_05",
+    "source": "base",
+    "difficulty": "typical",
+    "input_text": "Поточна система має монолітну архітектуру.",
+    "expected": {
+      "aspect": "architecture",
+      "strictness": "informational",
+      "external_system": null,
+      "standard_ref": null
+    }
+  }
+]

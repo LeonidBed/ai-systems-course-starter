@@ -1,0 +1,22 @@
+{
+  "title": "Інциденти безпеки",
+  "enum_fields": {
+    "category": [
+      "phishing",
+      "unauthorized_access",
+      "malware",
+      "data_leak"
+    ],
+    "threat_level": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ]
+  },
+  "optional_fields": {
+    "affected_asset": "str: явно названий актив",
+    "source_ip_or_domain": "str: дослівна IP/домен; синтетичні"
+  },
+  "rules": "При кількох подіях: data_leak > malware > unauthorized_access > phishing. critical — підтверджена компрометація prod-даних або привілейованого акаунта; high — підтверджений вплив на інші активи; medium — заблокована спроба; low — підозра без впливу."
+}

@@ -1,0 +1,22 @@
+{
+  "title": "ІТ-вакансії",
+  "enum_fields": {
+    "role_family": [
+      "backend",
+      "frontend",
+      "data_ai",
+      "devops"
+    ],
+    "seniority": [
+      "junior",
+      "middle",
+      "senior",
+      "lead"
+    ]
+  },
+  "optional_fields": {
+    "work_format": "enum: remote hybrid office",
+    "min_years_exp": "int: мінімум явного діапазону"
+  },
+  "rules": "Роль і рівень за явною назвою; 0–1 junior, 2–4 middle, 5+ senior лише без явно заданого рівня; lead тільки явно. Не додумувати формат або роки."
+}
