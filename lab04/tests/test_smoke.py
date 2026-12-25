@@ -58,9 +58,10 @@ class OfflineStarterTests(unittest.TestCase):
                                             "revision": "a" * 40})
                     download.assert_called_once()
                     self.assertEqual(download.call_args.kwargs["revision"], "a" * 40)
-                    with self.assertRaises(FileExistsError):
-                        prepare_model.main()
-                    download.assert_called_once()
+                    prepare_model.main()
+                    self.assertEqual(download.call_count, 2)
+                    api.return_value.model_info.assert_called_once()
+                    self.assertEqual(download.call_args.kwargs["revision"], "a" * 40)
             finally:
                 os.chdir(prior)
 
@@ -168,6 +169,12 @@ class OfflineStarterTests(unittest.TestCase):
                         "expected_rows": 12, "written_rows": 12,
                         "fewshot_ids": few, "base_parameters": 100,
                         "max_input": 1024, "max_new_tokens": 8,
+                        "generation_config": {
+                            "do_sample": False, "num_beams": 1,
+                            "repetition_penalty": 1.0, "max_new_tokens": 8,
+                            "use_cache": True, "return_dict_in_generate": False,
+                            "bos_token_id": 2, "eos_token_id": 2,
+                            "pad_token_id": 0},
                         "adapter_sha256": "test-adapter" if config in ("E3", "E4") else None,
                         "inference_parameters": 100, "load_sec": 1,
                         "peak_rss_mib": 20, "peak_cuda_allocated_mib": None,
@@ -210,8 +217,15 @@ class OfflineStarterTests(unittest.TestCase):
                 experiments = list(csv.DictReader(f))
             with (out / "per_class.csv").open(encoding="utf-8-sig", newline="") as f:
                 per_class = list(csv.DictReader(f))
+            with (out / "prediction_distribution.csv").open(
+                    encoding="utf-8-sig", newline="") as f:
+                distribution = list(csv.DictReader(f))
             self.assertEqual(len(experiments), 4)
             self.assertEqual(len(per_class), 4 * len(labels))
+            self.assertEqual(len(distribution), 4 * (len(labels) + 1))
+            self.assertEqual(next(r["count"] for r in distribution if
+                                  r["config"] == "E2" and
+                                  r["prediction"] == INVALID), "1")
             self.assertEqual(experiments[1]["invalid_count"], "1")
             self.assertEqual({p.name for p in out.glob("*.png")},
                              {"quality_time.png", "confusion.png", "loss.png",

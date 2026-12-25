@@ -45,6 +45,27 @@ def scores(rows, labels):
             "mean_prompt_tokens": mean(r["prompt_tokens"] for r in rows),
             "mean_generated_tokens": mean(r["generated_tokens"] for r in rows)}
 
+def generation_key(meta):
+    cfg = meta.get("generation_config")
+    expected = {"do_sample": False, "num_beams": 1,
+                "repetition_penalty": 1.0,
+                "max_new_tokens": meta["max_new_tokens"],
+                "use_cache": True, "return_dict_in_generate": False}
+    if not isinstance(cfg, dict) or any(cfg.get(k) != v
+                                       for k, v in expected.items()):
+        raise ValueError("Missing or incompatible generation configuration")
+    if any(not isinstance(cfg.get(k), int) for k in
+           ["bos_token_id", "eos_token_id", "pad_token_id"]):
+        raise ValueError("Missing special token ids")
+    return cfg
+
+def predicted_distribution(rows, labels, config):
+    counts = {c: 0 for c in [*labels, INVALID]}
+    for row in rows:
+        counts[row["prediction"]] += 1
+    return [{"config": config, "prediction": c, "count": n,
+             "share": n / len(rows)} for c, n in counts.items()]
+
 def hardware_key(env):
     return {k: env[k] for k in ["device", "gpu", "gpu_total_mib",
                                 "processor", "cpu_logical", "cpu_threads",
@@ -67,7 +88,8 @@ def main():
     root = Path(args.run)
     summary = root / f"summary_{args.split}"
     summary.mkdir(exist_ok=True)
-    table, class_table, all_rows, train_meta = [], [], {}, {}
+    table, class_table, distribution = [], [], []
+    all_rows, train_meta = {}, {}
     reference = None
     for config in CONFIGS:
         d = root / f"eval_{args.split}" / config
@@ -82,13 +104,15 @@ def main():
             raise ValueError(f"Incomplete/mismatched evaluation: {config}")
         key = (meta["model"], hardware_key(meta["environment"]),
                meta["base_parameters"], meta["max_input"],
-               meta["max_new_tokens"], meta["environment"]["code_sha256"])
+               meta["max_new_tokens"], generation_key(meta),
+               meta["environment"]["code_sha256"])
         if reference is None:
             reference = key
         elif key != reference:
             raise ValueError("Inference settings or hardware differ")
         rows = read_predictions(d / "predictions.jsonl", truth, labels)
         all_rows[config] = rows
+        distribution.extend(predicted_distribution(rows, labels, config))
         precision, recall, f1, support = precision_recall_fscore_support(
             [r["gold"] for r in rows], [r["prediction"] for r in rows],
             labels=list(labels), zero_division=0)
@@ -149,6 +173,11 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(class_table[0]))
         w.writeheader()
         w.writerows(class_table)
+    with (summary / "prediction_distribution.csv").open(
+            "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(distribution[0]))
+        w.writeheader()
+        w.writerows(distribution)
     # Quality and latency on the entire evaluation split.
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     pos = np.arange(4)

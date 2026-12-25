@@ -5,6 +5,7 @@ from pathlib import Path
 
 import torch
 from peft import PeftModel
+from transformers import GenerationConfig
 
 from src.data import (examples, load_data, messages, parse_label,
                       read_json, save_json, sha)
@@ -18,16 +19,29 @@ def prompt_ids(tok, labels, row, few):
         raise ValueError(f"Evaluation input too long: {row['id']}")
     return ids
 
+def generation_settings(tok):
+    # Fresh configuration: do not inherit sampling or penalties
+    # from the model's generation_config.json.
+    eos = tok.eos_token_id
+    pad = tok.pad_token_id
+    bos = tok.bos_token_id
+    if eos is None or pad is None:
+        raise ValueError("Tokenizer must define EOS and padding")
+    return GenerationConfig(
+        do_sample=False, num_beams=1, max_new_tokens=MAX_NEW,
+        repetition_penalty=1.0, eos_token_id=eos,
+        pad_token_id=pad, bos_token_id=eos if bos is None else bos,
+        use_cache=True, return_dict_in_generate=False)
+
 @torch.inference_mode()
-def predict(model, tok, ids, device):
+def predict(model, tok, ids, device, generation):
     x = torch.tensor([ids], dtype=torch.long, device=device)
     mask = torch.ones_like(x)
     sync(device)
     t0 = time.perf_counter()
     generated = model.generate(
-        input_ids=x, attention_mask=mask, do_sample=False,
-        max_new_tokens=MAX_NEW, pad_token_id=tok.pad_token_id,
-        eos_token_id=tok.eos_token_id)
+        input_ids=x, attention_mask=mask,
+        generation_config=generation)
     sync(device)
     sec = time.perf_counter() - t0
     new = generated[0, len(ids):].cpu().tolist()
@@ -86,13 +100,15 @@ def main():
             sync(device)
             meta["load_sec"] = time.perf_counter() - t0
             meta["inference_parameters"] = parameter_counts(model)["all_parameters"]
+            generation = generation_settings(tok)
+            meta["generation_config"] = generation.to_dict()
             # Preflight all inputs before measured generation.
             inputs = [prompt_ids(tok, labels, row, few) for row in rows]
             warm = prompt_ids(tok, labels, sets["train"][0], few)
-            predict(model, tok, warm, device)  # excluded from timing
+            predict(model, tok, warm, device, generation)  # excluded from timing
             with (out / "predictions.jsonl").open("w", encoding="utf-8") as f:
                 for row, ids in zip(rows, inputs):
-                    raw, sec, n_new = predict(model, tok, ids, device)
+                    raw, sec, n_new = predict(model, tok, ids, device, generation)
                     prediction = parse_label(raw, labels)
                     record = {"id": row["id"], "gold": row["label"],
                               "prediction": prediction, "raw": raw,
