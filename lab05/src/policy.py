@@ -65,6 +65,9 @@ def authorize_call(tool: str, args: dict, case: dict, state: dict,
 def authorize_finish(proposal: dict, state: dict, case: dict) -> None:
     status = proposal["status"]
     if status in {"clarify", "refuse"}:
+        if any(proposal.get(key) is not None for key in
+               ("record_id", "policy_id", "action_code")):
+            raise PolicyError("Clarify/refuse must not claim a subject decision")
         return
     if status != "resolved":
         raise PolicyError("Model cannot return this terminal status")
@@ -72,6 +75,9 @@ def authorize_finish(proposal: dict, state: dict, case: dict) -> None:
     policy = state.get("seen_policy")
     if not record or not policy:
         raise PolicyError("A resolved response requires observed record and policy")
+    if any(not isinstance(proposal.get(key), str) or not proposal[key].strip()
+           for key in ("record_id", "policy_id", "action_code")):
+        raise PolicyError("Resolved response requires record_id, policy_id and action_code")
     if proposal.get("record_id") != record["record_id"]:
         raise PolicyError("Resolved record differs from observed record")
     if proposal.get("policy_id") != policy["policy_id"]:

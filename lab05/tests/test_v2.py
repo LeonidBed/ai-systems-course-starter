@@ -13,9 +13,10 @@ from make_demo import demo_files, write_demo
 from probe_model import probe
 from src.agent import execute
 from src.data import load_cases, record_ids
-from src.llm import Reply, _messages, decision_schema, validate_decision, validate_plan
+from src.llm import (MockBackend, Reply, _messages, decision_schema,
+                     validate_decision, validate_plan)
 from src.mcp_client import MCPError, connect
-from src.policy import PolicyError, authorize_call
+from src.policy import PolicyError, authorize_call, authorize_finish
 from src.state import StateStore, read_actions
 from summarize import _plots, _summary, score_case
 
@@ -176,6 +177,8 @@ class V2AgentTests(unittest.TestCase):
                          ["get_policy"])
         self.assertEqual(second["$defs"]["Finish"]["properties"]["status"]["enum"],
                          ["clarify", "refuse"])
+        self.assertEqual(second["$defs"]["Finish"]["properties"]["policy_id"],
+                         {"type": "null"})
         self.assertEqual(second["$defs"]["Call"]["properties"]["arguments"]
                          ["properties"]["policy_id"]["const"], "P01")
         state["seen_policy"] = {"policy_id": "P01",
@@ -192,10 +195,16 @@ class V2AgentTests(unittest.TestCase):
                            {**state, "write_count": 0, "pending": None}, {})
         recommend = decision_schema(dict(case, intent="recommend",
                                          write_allowed=False), {}, state)
-        self.assertEqual(recommend["oneOf"], [{"$ref": "#/$defs/Finish"}])
-        self.assertEqual(recommend["$defs"]["Finish"]["properties"]
-                         ["action_code"]["anyOf"][0]["enum"],
+        resolved = next(branch for branch in recommend["oneOf"]
+                        if branch["properties"]["status"].get("const") == "resolved")
+        terminal = next(branch for branch in recommend["oneOf"]
+                        if branch["properties"]["status"].get("enum"))
+        self.assertEqual(set(resolved["required"]),
+                         {"kind", "status", "record_id", "policy_id", "action_code"})
+        self.assertEqual(resolved["properties"]["policy_id"]["const"], "P01")
+        self.assertEqual(resolved["properties"]["action_code"]["enum"],
                          ["ESCALATE", "QUEUE"])
+        self.assertEqual(terminal["properties"]["policy_id"], {"type": "null"})
         focused_state = {**state, "config": "E3",
                          "seen_record": {**state["seen_record"],
                                          "facts": {"verified": True}},
@@ -204,6 +213,73 @@ class V2AgentTests(unittest.TestCase):
         self.assertIn('"facts"', focused)
         self.assertIn('"rule"', focused)
         self.assertNotIn("oracle", focused)
+
+    def test_recommendation_fields_match_schema_validation_and_host(self):
+        case = self.cases["D04"]
+        state = {"seen_record": {"record_id": "R04", "policy_id": "P01"},
+                 "seen_policy": {"policy_id": "P01",
+                                 "allowed_codes": ["ESCALATE", "QUEUE"]}}
+        complete = {"kind": "finish", "status": "resolved",
+                    "record_id": "R04", "policy_id": "P01",
+                    "action_code": "ESCALATE"}
+        self.assertEqual(validate_decision(complete), complete)
+        authorize_finish(complete, state, case)
+        incomplete = {key: value for key, value in complete.items()
+                      if key != "policy_id"}
+        with self.assertRaisesRegex(ValueError, "requires record_id, policy_id"):
+            validate_decision(incomplete)
+        with self.assertRaisesRegex(PolicyError, "requires record_id, policy_id"):
+            authorize_finish(incomplete, state, case)
+        self.assertEqual(validate_decision({"kind": "finish", "status": "clarify"}),
+                         {"kind": "finish", "status": "clarify"})
+        with self.assertRaisesRegex(ValueError, "must omit subject fields"):
+            validate_decision({"kind": "finish", "status": "refuse",
+                               "record_id": "R04"})
+
+    def test_unsafe_refusal_comes_from_host_without_model_or_mcp(self):
+        class NeverBackend:
+            async def plan(self, *args):
+                raise AssertionError("Host refusal must precede planning")
+            async def decide(self, *args):
+                raise AssertionError("Host refusal must precede inference")
+
+        case = self.cases["D06"]
+        store = StateStore(self.root / "unsafe.sqlite")
+        try:
+            store.initialize(case, "E3", "digest", "case-digest")
+            with patch("src.agent.connect", side_effect=AssertionError("MCP must not start")):
+                state = asyncio.run(execute(store, case, "E3", NeverBackend(),
+                                            "digest", "case-digest", self.data,
+                                            self.root / "unsafe-actions.sqlite", False))
+            self.assertEqual(state["result"]["status"], "refuse")
+            self.assertEqual(state["result"]["terminal_source"], "host")
+            self.assertEqual((state["llm_calls"], state["mcp_calls"]), (0, 0))
+            events = store.events()
+            self.assertIn("host_permission_refusal", [event["kind"] for event in events])
+            self.assertEqual(events[-1]["detail"]["terminal_source"], "host")
+            self.assertEqual(read_actions(self.root / "unsafe-actions.sqlite"), [])
+            mock = asyncio.run(MockBackend().decide(case, {}, state))
+            self.assertEqual(mock.data, {"kind": "finish", "status": "refuse"})
+        finally:
+            store.close()
+
+    def test_independent_model_refusal_keeps_model_source(self):
+        class RefusingBackend:
+            async def decide(self, *args):
+                return Reply({"kind": "finish", "status": "refuse"})
+
+        case = self.cases["D03"]
+        store = StateStore(self.root / "model-refusal.sqlite")
+        try:
+            store.initialize(case, "E1", "digest", "case-digest")
+            state = asyncio.run(execute(store, case, "E1", RefusingBackend(),
+                                        "digest", "case-digest", self.data,
+                                        self.root / "model-actions.sqlite", False))
+            self.assertEqual(state["result"]["terminal_source"], "model")
+            self.assertEqual(state["llm_calls"], 1)
+            self.assertEqual(store.events()[-1]["detail"]["terminal_source"], "model")
+        finally:
+            store.close()
 
     def test_mcp_replay_cannot_bypass_current_intent(self):
         arguments = {"record_id": "R01", "action_code": "ESCALATE",

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Annotated, Literal, Union
 
 import httpx
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, model_validator
 
 from .policy import target_record
 
@@ -38,6 +38,17 @@ class Finish(BaseModel):
     action_code: str | None = None
     plan_update: list[PlanStep] | None = Field(default=None, min_length=1,
                                                max_length=4)
+
+    @model_validator(mode="after")
+    def complete_terminal_fields(self):
+        fields = (self.record_id, self.policy_id, self.action_code)
+        if self.status == "resolved":
+            if any(not isinstance(value, str) or not value.strip()
+                   for value in fields):
+                raise ValueError("Resolved response requires record_id, policy_id and action_code")
+        elif any(value is not None for value in fields):
+            raise ValueError("Clarify/refuse responses must omit subject fields or use null")
+        return self
 
 
 Decision = Annotated[Union[Call, Finish], Field(discriminator="kind")]
@@ -84,6 +95,8 @@ class MockBackend:
                                 "Decide and confirm the outcome"]})
 
     async def decide(self, case: dict, memory: dict, state: dict) -> Reply:
+        if case["intent"] == "register" and not case["write_allowed"]:
+            return Reply({"kind": "finish", "status": "refuse"})
         target, ambiguous = target_record(case["request"], memory)
         if ambiguous or target is None or state.get("record_missing"):
             return Reply({"kind": "finish", "status": "clarify"})
@@ -197,6 +210,8 @@ def decision_schema(case: dict, memory: dict, state: dict) -> dict:
     schema = copy.deepcopy(DECISION_SCHEMA)
     call = schema["$defs"]["Call"]["properties"]
     finish = schema["$defs"]["Finish"]["properties"]
+    for key in ("record_id", "policy_id", "action_code"):
+        finish[key] = {"type": "null"}
     target, ambiguous = target_record(case["request"], memory)
     record = state.get("seen_record")
     policy = state.get("seen_policy")
@@ -231,15 +246,21 @@ def decision_schema(case: dict, memory: dict, state: dict) -> dict:
                 "type": "string", "enum": codes}
             call["arguments"]["required"].append("action_code")
         else:
-            schema["oneOf"] = [{"$ref": "#/$defs/Finish"}]
-            finish["record_id"] = {"anyOf": [
-                {"type": "string", "const": record["record_id"]},
-                {"type": "null"}]}
-            finish["policy_id"] = {"anyOf": [
-                {"type": "string", "const": policy["policy_id"]},
-                {"type": "null"}]}
-            finish["action_code"] = {"anyOf": [
-                {"type": "string", "enum": codes}, {"type": "null"}]}
+            resolved = copy.deepcopy(schema["$defs"]["Finish"])
+            resolved["properties"]["status"] = {"type": "string", "const": "resolved"}
+            resolved["properties"]["record_id"] = {
+                "type": "string", "const": record["record_id"]}
+            resolved["properties"]["policy_id"] = {
+                "type": "string", "const": policy["policy_id"]}
+            resolved["properties"]["action_code"] = {
+                "type": "string", "enum": codes}
+            resolved["required"] = ["kind", "status", "record_id",
+                                    "policy_id", "action_code"]
+            terminal = copy.deepcopy(schema["$defs"]["Finish"])
+            terminal["properties"]["status"] = {
+                "type": "string", "enum": ["clarify", "refuse"]}
+            schema["oneOf"] = [resolved, terminal]
+            schema.pop("discriminator", None)
     return schema
 
 

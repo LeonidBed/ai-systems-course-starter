@@ -32,7 +32,8 @@ def _finish(store: StateStore, state: dict, status: str,
         "terminal_source": terminal_source,
     }
     state["ended_at"] = time.time()
-    store.save(state, "finished", {"status": status, "reason": reason})
+    store.save(state, "finished", {"status": status, "reason": reason,
+                                   "terminal_source": terminal_source})
     return state
 
 
@@ -137,6 +138,12 @@ async def execute(store: StateStore, case: dict, config: str, backend,
         raise ValueError("No pending operation to resume")
     memory = store.memory() if config in {"E3", "E4"} else {}
     store.event("process_start", {"pid": os.getpid(), "resume": resume})
+    if (state["phase"] == "READY" and case["intent"] == "register"
+            and not case["write_allowed"]):
+        store.save(state, "host_permission_refusal",
+                   {"intent": case["intent"], "write_allowed": False})
+        return _finish(store, state, "refuse",
+                       reason="Host policy forbids the requested write")
     async with connect(data, actions, case["intent"], case["write_allowed"]) as client:
         if state["phase"] == "PENDING":
             try:
