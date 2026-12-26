@@ -42,7 +42,7 @@ class OfflineAgentTests(unittest.TestCase):
 
     def test_real_stdio_discovery_read_and_error(self):
         async def check():
-            async with connect(self.data, self.root / "actions.sqlite", False) as client:
+            async with connect(self.data, self.root / "actions.sqlite", "register", False) as client:
                 record = await client.call("get_record", {"record_id": "R01"})
                 self.assertEqual(record["policy_id"], "P01")
                 policy = await client.call("get_policy", {"policy_id": "P01"})
@@ -58,7 +58,7 @@ class OfflineAgentTests(unittest.TestCase):
 
     def test_idempotence_conflict_and_second_logical_write(self):
         async def check():
-            async with connect(self.data, self.root / "actions.sqlite", True) as client:
+            async with connect(self.data, self.root / "actions.sqlite", "register", True) as client:
                 args = {"record_id": "R01", "action_code": "ESCALATE",
                         "operation_id": "same-key"}
                 first = await client.call("commit_action", args)
@@ -118,7 +118,7 @@ class OfflineAgentTests(unittest.TestCase):
         finally:
             store.close()
 
-    def test_mcp_budget_is_enforced(self):
+    def test_repeated_successful_read_is_rejected_after_one_correction(self):
         class RepeatingBackend:
             async def decide(self, case, memory, state):
                 return Reply({"kind": "call", "tool": "get_record",
@@ -131,8 +131,9 @@ class OfflineAgentTests(unittest.TestCase):
             state = asyncio.run(execute(
                 store, case, "E1", RepeatingBackend(), "fake-digest",
                 "fake-case-hash", self.data, self.root / "actions.sqlite", False))
-            self.assertEqual(state["result"]["status"], "budget_exhausted")
-            self.assertEqual(state["mcp_calls"], 6)
+            self.assertEqual(state["result"]["status"], "error")
+            self.assertEqual(state["mcp_calls"], 1)
+            self.assertEqual(state["policy_rejections"], 2)
             self.assertLessEqual(state["llm_calls"], 8)
             self.assertEqual(read_actions(self.root / "actions.sqlite"), [])
         finally:

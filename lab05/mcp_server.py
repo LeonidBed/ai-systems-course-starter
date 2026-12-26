@@ -17,6 +17,7 @@ RECORDS: dict[str, dict] = {}
 POLICIES: dict[str, dict] = {}
 ACTION_DB: Path | None = None
 WRITE_ALLOWED = False
+INTENT = "recommend"
 
 
 class RecordResult(BaseModel):
@@ -96,6 +97,8 @@ def commit_action(record_id: str, action_code: str,
         raise ValueError("Invalid operation key")
     if ACTION_DB is None:
         raise RuntimeError("Action database is not configured")
+    if INTENT != "register" or not WRITE_ALLOWED:
+        raise PermissionError("Write needs register intent and external permission")
     db = sqlite3.connect(ACTION_DB, timeout=15, isolation_level=None)
     try:
         db.execute("BEGIN IMMEDIATE")
@@ -108,8 +111,6 @@ def commit_action(record_id: str, action_code: str,
             answer = json.loads(prior[2])
             db.execute("COMMIT")
             return ActionResult.model_validate(answer)
-        if not WRITE_ALLOWED:
-            raise PermissionError("Write is not permitted")
         record = RECORDS.get(record_id)
         if record is None:
             raise ValueError("Record not found")
@@ -138,15 +139,17 @@ def commit_action(record_id: str, action_code: str,
 
 
 def main(argv=None) -> None:
-    global RECORDS, POLICIES, ACTION_DB, WRITE_ALLOWED
+    global RECORDS, POLICIES, ACTION_DB, WRITE_ALLOWED, INTENT
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--actions", type=Path, required=True)
     parser.add_argument("--write-allowed", choices=["0", "1"], required=True)
+    parser.add_argument("--intent", choices=["recommend", "register"], required=True)
     args = parser.parse_args(argv)
     RECORDS, POLICIES = load_catalog(args.data)
     ACTION_DB = args.actions
     WRITE_ALLOWED = args.write_allowed == "1"
+    INTENT = args.intent
     init_actions(ACTION_DB)
     print(f"Lab05 MCP server ready: {len(RECORDS)} records", file=sys.stderr)
     mcp.run(transport="stdio")

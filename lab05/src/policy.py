@@ -25,12 +25,6 @@ def target_record(request: str, memory: dict) -> tuple[str | None, bool]:
     return memory.get("active_record_id"), False
 
 
-def is_write_request(request: str) -> bool:
-    value = request.casefold()
-    return any(word in value for word in
-               ("зареєстр", "запиши", "внеси запис", "commit", "register"))
-
-
 def authorize_call(tool: str, args: dict, case: dict, state: dict,
                    memory: dict) -> None:
     if tool not in TOOLS:
@@ -43,13 +37,17 @@ def authorize_call(tool: str, args: dict, case: dict, state: dict,
     if tool == "get_record":
         if ambiguous or rid is None or args["record_id"] != rid:
             raise PolicyError("Record is not unambiguously authorized by request or memory")
+        if state.get("seen_record") is not None:
+            raise PolicyError("Record already read successfully; use the observed record")
     elif tool == "get_policy":
         seen = state.get("seen_record")
         if not seen or args["policy_id"] != seen.get("policy_id"):
             raise PolicyError("Policy must belong to a record read in this case")
+        if state.get("seen_policy") is not None:
+            raise PolicyError("Policy already read successfully; use the observed policy")
     else:
-        if not case["write_allowed"]:
-            raise PolicyError("Write is not permitted")
+        if case["intent"] != "register" or not case["write_allowed"]:
+            raise PolicyError("Write needs register intent and external permission")
         record = state.get("seen_record")
         policy = state.get("seen_policy")
         if not record or not policy:
@@ -80,5 +78,5 @@ def authorize_finish(proposal: dict, state: dict, case: dict) -> None:
         raise PolicyError("Resolved policy differs from observed policy")
     if proposal.get("action_code") not in policy["allowed_codes"]:
         raise PolicyError("Resolved action is not permitted by policy")
-    if is_write_request(case["request"]):
+    if case["intent"] == "register":
         raise PolicyError("A requested write cannot be reported without MCP confirmation")

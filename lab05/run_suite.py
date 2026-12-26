@@ -70,7 +70,8 @@ def failed_outcome(args, case: dict, reason: str) -> dict:
     return {
         "id": case["id"], "case_id": case["id"], "group": case["group"],
         "config": args.config, "backend": args.backend, "model": args.model,
-        "status": "error", "reason": reason, "record_id": None,
+        "status": "error", "reason": reason, "terminal_source": "host",
+        "model_decision": None, "record_id": None,
         "policy_id": None, "action_code": None, "actual_record_id": None,
         "actual_policy_id": None, "actual_action_code": None,
         "action_id": None, "operation_id": None, "writes": 0,

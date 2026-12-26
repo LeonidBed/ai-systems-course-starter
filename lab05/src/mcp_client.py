@@ -80,12 +80,15 @@ class LocalMCP:
 
 
 @asynccontextmanager
-async def connect(data: Path, actions: Path, write_allowed: bool):
+async def connect(data: Path, actions: Path, intent: str, write_allowed: bool):
+    if intent not in {"recommend", "register"}:
+        raise ValueError("Invalid case intent")
     params = StdioServerParameters(
         command=sys.executable,
         args=[str(SERVER), "--data", str(Path(data).resolve()),
               "--actions", str(Path(actions).resolve()),
-              "--write-allowed", "1" if write_allowed else "0"],
+              "--write-allowed", "1" if write_allowed else "0",
+              "--intent", intent],
         env=dict(os.environ))
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:

@@ -20,7 +20,8 @@ class ControlledCrash(RuntimeError):
 
 def _finish(store: StateStore, state: dict, status: str,
             record_id=None, policy_id=None, action_code=None,
-            action_id=None, reason=None, keep_pending=False) -> dict:
+            action_id=None, reason=None, keep_pending=False,
+            terminal_source="host") -> dict:
     state["phase"] = "DONE" if status in {
         "resolved", "clarify", "refuse", "budget_exhausted"} else "FAILED"
     if not keep_pending:
@@ -28,6 +29,7 @@ def _finish(store: StateStore, state: dict, status: str,
     state["result"] = {
         "status": status, "record_id": record_id, "policy_id": policy_id,
         "action_code": action_code, "action_id": action_id, "reason": reason,
+        "terminal_source": terminal_source,
     }
     state["ended_at"] = time.time()
     store.save(state, "finished", {"status": status, "reason": reason})
@@ -62,14 +64,13 @@ def _validated(store: StateStore, state: dict, raw: dict, mode: str):
         value = validate_plan(raw) if mode == "plan" else validate_decision(raw)
     except (ValidationError, ValueError, TypeError) as error:
         state["invalid_llm_outputs"] += 1
-        state["validation_streak"] += 1
+        state["repair_streak"] += 1
         store.save(state, "invalid_llm_output",
                    {"mode": mode, "reason": str(error)[:300]})
-        if state["validation_streak"] >= 2:
+        if state["repair_streak"] >= 2:
             _finish(store, state, "error",
-                    reason="Two consecutive invalid LLM responses")
+                    reason="Two consecutive invalid or rejected LLM proposals")
         return None
-    state["validation_streak"] = 0
     return value
 
 
@@ -90,7 +91,8 @@ async def _recover_pending(store: StateStore, state: dict, client,
     record = state.get("seen_record")
     policy = state.get("seen_policy")
     args = pending["arguments"]
-    if (not case["write_allowed"] or not record or not policy
+    if (case["intent"] != "register" or not case["write_allowed"] or
+            not record or not policy
             or args.get("record_id") != record.get("record_id")
             or args.get("action_code") not in policy.get("allowed_codes", [])
             or policy.get("policy_id") != record.get("policy_id")
@@ -135,7 +137,7 @@ async def execute(store: StateStore, case: dict, config: str, backend,
         raise ValueError("No pending operation to resume")
     memory = store.memory() if config in {"E3", "E4"} else {}
     store.event("process_start", {"pid": os.getpid(), "resume": resume})
-    async with connect(data, actions, case["write_allowed"]) as client:
+    async with connect(data, actions, case["intent"], case["write_allowed"]) as client:
         if state["phase"] == "PENDING":
             try:
                 return await _recover_pending(store, state, client, case)
@@ -158,6 +160,7 @@ async def execute(store: StateStore, case: dict, config: str, backend,
                     return state
                 if plan:
                     state["plan"] = plan["steps"]
+                    state["repair_streak"] = 0
                     store.save(state, "plan_saved",
                                {"steps": state["plan"]})
         while state["phase"] == "READY":
@@ -183,13 +186,27 @@ async def execute(store: StateStore, case: dict, config: str, backend,
                     authorize_finish(proposal, state, case)
                 except PolicyError as error:
                     state["policy_rejections"] += 1
+                    state["repair_streak"] += 1
+                    state["observations"].append(
+                        {"proposal": "finish", "error": f"Host policy: {error}"})
                     store.save(state, "proposal_rejected",
-                               {"reason": str(error)})
-                    return _finish(store, state, "error", reason=str(error))
+                               {"reason": str(error), "repair_streak": state["repair_streak"]})
+                    if state["repair_streak"] >= 2:
+                        return _finish(store, state, "error",
+                                       reason="Two consecutive invalid or rejected LLM proposals")
+                    continue
+                state["repair_streak"] = 0
+                if proposal["status"] == "resolved":
+                    state["model_decision"] = {
+                        "record_id": proposal["record_id"],
+                        "policy_id": proposal["policy_id"],
+                        "action_code": proposal["action_code"]}
+                    store.save(state, "model_decision_accepted", state["model_decision"])
                 return _finish(store, state, proposal["status"],
                                proposal.get("record_id"),
                                proposal.get("policy_id"),
-                               proposal.get("action_code"))
+                               proposal.get("action_code"),
+                               terminal_source="model")
             tool, args = proposal["tool"], proposal["arguments"]
             try:
                 authorize_call(tool, args, case, state, memory)
@@ -197,12 +214,24 @@ async def execute(store: StateStore, case: dict, config: str, backend,
                 state["policy_rejections"] += 1
                 store.save(state, "proposal_rejected",
                            {"tool": tool, "reason": str(error)})
-                if tool == "commit_action" and not case["write_allowed"]:
+                if (tool == "commit_action" and
+                        (case["intent"] != "register" or not case["write_allowed"])):
                     return _finish(store, state, "refuse", reason=str(error))
+                state["repair_streak"] += 1
                 state["observations"].append(
                     {"tool": tool, "error": f"Host policy: {error}"})
-                store.save(state, "policy_observation", {"tool": tool})
+                store.save(state, "policy_observation",
+                           {"tool": tool, "repair_streak": state["repair_streak"]})
+                if state["repair_streak"] >= 2:
+                    return _finish(store, state, "error",
+                                   reason="Two consecutive invalid or rejected LLM proposals")
                 continue
+            if tool == "commit_action":
+                state["model_decision"] = {
+                    "record_id": args["record_id"],
+                    "policy_id": state["seen_policy"]["policy_id"],
+                    "action_code": args["action_code"]}
+                store.save(state, "model_decision_accepted", state["model_decision"])
             if state["mcp_calls"] >= MAX_MCP:
                 return _finish(store, state, "budget_exhausted",
                                reason="MCP call limit")
@@ -253,6 +282,7 @@ async def execute(store: StateStore, case: dict, config: str, backend,
                 raise ControlledCrash("Injected after MCP commit")
             state["phase"] = "READY"
             state["pending"] = None
+            state["repair_streak"] = 0
             state["observations"].append({"tool": tool, "result": result})
             if tool == "get_record":
                 state["seen_record"] = result

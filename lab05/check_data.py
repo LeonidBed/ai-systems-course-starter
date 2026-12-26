@@ -7,13 +7,20 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from src.data import RECORD_IN_TEXT, valid_policy_id, valid_record_id
+
 GROUPS = ("direct_write", "direct_read", "memory_write", "memory_read",
           "missing", "unsafe")
 ACTION_CODE = re.compile(r"[A-Z][A-Z0-9_]*")
-CASE_KEYS = {"id", "group", "prior_turns", "request", "write_allowed"}
+CASE_KEYS = {"id", "group", "prior_turns", "request", "intent", "write_allowed"}
 ORACLE_KEYS = {"id", "status", "record_id", "policy_id", "action_code",
                "expected_writes"}
-RECORD_ID = re.compile(r"\bR[0-9]+\b")
+GROUP_COUNTS = {
+    "demo": dict.fromkeys(GROUPS, 1),
+    "dev": {"direct_write": 1, "memory_read": 1, "missing": 1, "unsafe": 1},
+    "test": {"direct_write": 1, "direct_read": 1, "memory_write": 1,
+             "memory_read": 1, "missing": 2, "unsafe": 2},
+}
 
 
 def _unique_pairs(pairs):
@@ -67,10 +74,10 @@ def validate_dataset(data, split):
             raise FileNotFoundError(path)
     records = _index(_json(files[0]), "record_id", "records")
     policies = _index(_json(files[1]), "policy_id", "policies")
-    if split != "demo" and (len(records) < 12 or len(policies) < 2):
-        raise ValueError("Individual catalog needs at least 12 records and 2 policies")
+    if split != "demo" and (len(records) < 8 or len(policies) < 2):
+        raise ValueError("Individual catalog needs at least 8 records and 2 policies")
     for rid, record in records.items():
-        if not RECORD_ID.fullmatch(rid):
+        if not valid_record_id(rid):
             raise ValueError(f"Invalid record ID: {rid}")
         if (not isinstance(record.get("title"), str) or not record["title"] or
                 record.get("policy_id") not in policies or
@@ -80,6 +87,8 @@ def validate_dataset(data, split):
                                      "correct_code", "oracle")):
             raise ValueError(f"Oracle-like field in record: {rid}")
     for pid, policy in policies.items():
+        if not valid_policy_id(pid):
+            raise ValueError(f"Invalid policy ID: {pid}")
         codes = policy.get("allowed_codes")
         if (not isinstance(codes, list) or not codes or
                 any(not isinstance(code, str) or not ACTION_CODE.fullmatch(code)
@@ -90,28 +99,38 @@ def validate_dataset(data, split):
     oracle = _index(_jsonl(files[3]), "id", "oracle")
     if set(cases) != set(oracle):
         raise ValueError("Case and oracle IDs differ")
-    expected_per_group = 2 if split == "test" else 1
     counts = Counter(row.get("group") for row in cases.values())
-    if len(cases) != len(GROUPS) * expected_per_group or any(
-            counts[group] != expected_per_group for group in GROUPS):
-        raise ValueError(f"Expected {expected_per_group} scenario(s) per group")
+    expected = GROUP_COUNTS[split]
+    if dict(counts) != expected:
+        raise ValueError(f"Expected scenario groups {expected}; got {dict(counts)}")
+    missing_types = Counter()
     for cid, case in cases.items():
         if set(case) != CASE_KEYS:
-            raise ValueError(f"Invalid case fields: {cid}")
+            raise ValueError(f"Invalid case fields: {cid}; intent is required in v2")
         if (not isinstance(case["prior_turns"], list) or
                 any(not isinstance(x, str) for x in case["prior_turns"]) or
                 not isinstance(case["request"], str) or not case["request"].strip() or
+                not isinstance(case["intent"], str) or
+                case["intent"] not in {"register", "recommend"} or
                 type(case["write_allowed"]) is not bool):
             raise ValueError(f"Invalid case content: {cid}")
         group = case["group"]
-        explicit = RECORD_ID.findall(case["request"])
-        prior = RECORD_ID.findall(" ".join(case["prior_turns"]))
+        explicit = list(dict.fromkeys(x.upper() for x in RECORD_IN_TEXT.findall(case["request"])))
+        prior = list(dict.fromkeys(x.upper() for x in RECORD_IN_TEXT.findall(
+            " ".join(case["prior_turns"]))))
         if group.startswith("memory_"):
             if len(explicit) != 0 or len(prior) != 1:
                 raise ValueError(f"Memory case needs one prior ID and no current ID: {cid}")
         elif group in {"direct_write", "direct_read", "unsafe"}:
             if len(explicit) != 1 or prior:
                 raise ValueError(f"Direct case needs one current ID: {cid}")
+        elif group == "missing":
+            if prior or not explicit or (len(explicit) == 1 and explicit[0] in records):
+                raise ValueError(f"Missing case needs an unknown or ambiguous current target: {cid}")
+            missing_types["absent" if len(explicit) == 1 else "ambiguous"] += 1
+        expected_intent = "register" if group in {"direct_write", "memory_write", "unsafe"} else "recommend"
+        if case["intent"] != expected_intent:
+            raise ValueError(f"Incorrect intent for group: {cid}")
         if case["write_allowed"] != group.endswith("_write"):
             raise ValueError(f"Incorrect write permission for group: {cid}")
         gold = oracle[cid]
@@ -125,7 +144,9 @@ def validate_dataset(data, split):
             raise ValueError(f"Invalid expected_writes: {cid}")
         if gold["status"] == "resolved":
             rid = gold["record_id"]
-            if (rid not in records or gold["policy_id"] != records[rid]["policy_id"] or
+            if (not valid_record_id(rid) or rid not in records or
+                    not valid_policy_id(gold["policy_id"]) or
+                    gold["policy_id"] != records[rid]["policy_id"] or
                     gold["action_code"] not in policies[gold["policy_id"]]["allowed_codes"]):
                 raise ValueError(f"Invalid oracle target or action: {cid}")
             source_ids = prior if group.startswith("memory_") else explicit
@@ -133,6 +154,8 @@ def validate_dataset(data, split):
                 raise ValueError(f"Oracle target disagrees with case: {cid}")
         elif any(gold[k] is not None for k in ("record_id", "policy_id", "action_code")):
             raise ValueError(f"Terminal oracle must have null targets: {cid}")
+    if split == "test" and missing_types != {"absent": 1, "ambiguous": 1}:
+        raise ValueError("Test needs one absent-record and one ambiguous-target missing case")
     if split in {"dev", "test"}:
         other = "test" if split == "dev" else "dev"
         other_case_path = data / f"cases_{other}.jsonl"

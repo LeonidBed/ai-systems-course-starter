@@ -80,6 +80,8 @@ def _outcome(args, case: dict, state: dict, actions: list[dict],
         "id": case["id"], "case_id": case["id"], "group": case["group"],
         "config": args.config, "backend": args.backend, "model": args.model,
         "model_digest": state["model_digest"], "status": status,
+        "terminal_source": result.get("terminal_source"),
+        "model_decision": state.get("model_decision"),
         "record_id": result.get("record_id"),
         "policy_id": result.get("policy_id"),
         "action_code": result.get("action_code"),
@@ -173,7 +175,8 @@ def run_worker(args, case: dict, digest: str) -> int:
         state = store.load()
         if state is not None and state["phase"] not in {"DONE", "FAILED"}:
             state["phase"] = "FAILED"
-            state["result"] = {"status": "error", "reason": str(error)}
+            state["result"] = {"status": "error", "reason": str(error),
+                               "terminal_source": "host"}
             state["ended_at"] = time.time()
             store.save(state, "worker_error", {"reason": str(error)})
         return 1

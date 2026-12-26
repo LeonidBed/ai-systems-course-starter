@@ -15,6 +15,5 @@ data/demo/
 results/demo/
 results/pilot/
 results/recovery_check/
-results/individual/dev/
 results/dev_core*/
 results/probe-actions.sqlite

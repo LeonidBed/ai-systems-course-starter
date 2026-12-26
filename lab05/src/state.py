@@ -2,16 +2,12 @@
 
 import hashlib
 import json
-import re
 import sqlite3
 import time
 import uuid
 from pathlib import Path
 
-
-def record_ids(text: str) -> set[str]:
-    return set(re.findall(r"(?<![A-Za-z0-9])R[0-9]{2,}(?![A-Za-z0-9])",
-                          text.upper()))
+from .data import record_ids
 
 
 def active_record(prior_turns: list[str]) -> tuple[str | None, bool]:
@@ -117,9 +113,10 @@ class StateStore:
             "phase": "READY", "plan": [], "plan_completed": [],
             "observations": [], "pending": None, "result": None,
             "llm_calls": 0, "mcp_calls": 0, "mcp_recovery_calls": 0,
-            "validation_streak": 0, "invalid_llm_outputs": 0,
+            "repair_streak": 0, "invalid_llm_outputs": 0,
             "policy_rejections": 0, "write_count": 0,
             "seen_record": None, "seen_policy": None,
+            "model_decision": None,
             "fault_injected": False, "resume_attempted": False,
             "recovered": False, "started_at": time.time(),
             "prompt_eval_count": None, "eval_count": None,

@@ -2,7 +2,24 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
+
+RECORD_ID = re.compile(r"R[0-9]{2,}")
+POLICY_ID = re.compile(r"P[0-9]{2,}")
+RECORD_IN_TEXT = re.compile(r"(?<![A-Za-z0-9])R[0-9]{2,}(?![A-Za-z0-9])", re.I)
+
+
+def valid_record_id(value: object) -> bool:
+    return isinstance(value, str) and RECORD_ID.fullmatch(value) is not None
+
+
+def valid_policy_id(value: object) -> bool:
+    return isinstance(value, str) and POLICY_ID.fullmatch(value) is not None
+
+
+def record_ids(text: str) -> set[str]:
+    return {match.upper() for match in RECORD_IN_TEXT.findall(text)}
 
 
 def read_json(path: Path):
@@ -33,7 +50,7 @@ def load_catalog(data: Path) -> tuple[dict[str, dict], dict[str, dict]]:
             not isinstance(p, dict) for p in policy_rows):
         raise ValueError("Catalog entries must be JSON objects")
     for policy in policy_rows:
-        if (not isinstance(policy.get("policy_id"), str)
+        if (not valid_policy_id(policy.get("policy_id"))
                 or not isinstance(policy.get("rule"), str)
                 or not isinstance(policy.get("allowed_codes"), list)
                 or not policy["allowed_codes"]
@@ -41,7 +58,8 @@ def load_catalog(data: Path) -> tuple[dict[str, dict], dict[str, dict]]:
                        for code in policy["allowed_codes"])):
             raise ValueError("Invalid runtime policy schema")
     for record in record_rows:
-        if (not isinstance(record.get("record_id"), str)
+        if (not valid_record_id(record.get("record_id"))
+                or not valid_policy_id(record.get("policy_id"))
                 or not isinstance(record.get("title"), str)
                 or not isinstance(record.get("facts"), dict)
                 or not record["facts"]
@@ -63,12 +81,16 @@ def load_cases(data: Path, split: str) -> list[dict]:
     if split not in {"demo", "dev", "test"}:
         raise ValueError("split must be demo, dev or test")
     rows = read_jsonl(Path(data) / f"cases_{split}.jsonl")
-    required = {"id", "group", "prior_turns", "request", "write_allowed"}
+    required = {"id", "group", "prior_turns", "request", "intent", "write_allowed"}
     for row in rows:
-        if (set(row) != required or not isinstance(row["id"], str)
+        if set(row) != required:
+            raise ValueError("Invalid runtime case schema: intent is required; old v1 cases are incompatible")
+        if (not isinstance(row["id"], str)
                 or not isinstance(row["group"], str)
                 or not isinstance(row["request"], str)
                 or not row["request"].strip()
+                or not isinstance(row["intent"], str)
+                or row["intent"] not in {"register", "recommend"}
                 or not isinstance(row["prior_turns"], list)
                 or any(not isinstance(turn, str)
                        for turn in row["prior_turns"])
