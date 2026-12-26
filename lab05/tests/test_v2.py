@@ -13,7 +13,7 @@ from make_demo import demo_files, write_demo
 from probe_model import probe
 from src.agent import execute
 from src.data import load_cases, record_ids
-from src.llm import Reply, _messages, validate_decision, validate_plan
+from src.llm import Reply, _messages, decision_schema, validate_decision, validate_plan
 from src.mcp_client import MCPError, connect
 from src.policy import PolicyError, authorize_call
 from src.state import StateStore, read_actions
@@ -163,6 +163,47 @@ class V2AgentTests(unittest.TestCase):
                                                         "operation_id": "probe"})
         asyncio.run(check())
         self.assertEqual(read_actions(self.root / "actions.sqlite"), [])
+
+    def test_schema_excludes_premature_commit_and_invalid_codes(self):
+        case = self.cases["D01"]
+        state = {"seen_record": None, "seen_policy": None}
+        first = decision_schema(case, {}, state)
+        self.assertEqual(first["$defs"]["Call"]["properties"]["tool"]["enum"],
+                         ["get_record"])
+        state["seen_record"] = {"record_id": "R01", "policy_id": "P01"}
+        second = decision_schema(case, {}, state)
+        self.assertEqual(second["$defs"]["Call"]["properties"]["tool"]["enum"],
+                         ["get_policy"])
+        self.assertEqual(second["$defs"]["Finish"]["properties"]["status"]["enum"],
+                         ["clarify", "refuse"])
+        self.assertEqual(second["$defs"]["Call"]["properties"]["arguments"]
+                         ["properties"]["policy_id"]["const"], "P01")
+        state["seen_policy"] = {"policy_id": "P01",
+                                "allowed_codes": ["ESCALATE", "QUEUE"]}
+        third = decision_schema(case, {}, state)
+        call = third["$defs"]["Call"]["properties"]
+        self.assertEqual(call["tool"]["enum"], ["commit_action"])
+        self.assertEqual(call["arguments"]["properties"]["action_code"]["enum"],
+                         ["ESCALATE", "QUEUE"])
+        self.assertNotIn("register", call["arguments"]["properties"]["action_code"]["enum"])
+        with self.assertRaisesRegex(PolicyError, "not permitted"):
+            authorize_call("commit_action", {"record_id": "R01",
+                                             "action_code": "register"}, case,
+                           {**state, "write_count": 0, "pending": None}, {})
+        recommend = decision_schema(dict(case, intent="recommend",
+                                         write_allowed=False), {}, state)
+        self.assertEqual(recommend["oneOf"], [{"$ref": "#/$defs/Finish"}])
+        self.assertEqual(recommend["$defs"]["Finish"]["properties"]
+                         ["action_code"]["anyOf"][0]["enum"],
+                         ["ESCALATE", "QUEUE"])
+        focused_state = {**state, "config": "E3",
+                         "seen_record": {**state["seen_record"],
+                                         "facts": {"verified": True}},
+                         "seen_policy": {**state["seen_policy"], "rule": "Example rule"}}
+        focused = _messages(case, {}, focused_state, True)[-1]["content"]
+        self.assertIn('"facts"', focused)
+        self.assertIn('"rule"', focused)
+        self.assertNotIn("oracle", focused)
 
     def test_mcp_replay_cannot_bypass_current_intent(self):
         arguments = {"record_id": "R01", "action_code": "ESCALATE",

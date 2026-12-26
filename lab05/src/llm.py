@@ -1,5 +1,6 @@
 """Structured Ollama decisions and deterministic offline scenario responses."""
 
+import copy
 import json
 from dataclasses import dataclass
 from typing import Annotated, Literal, Union
@@ -171,8 +172,75 @@ def _messages(case: dict, memory: dict, state: dict, planning: bool) -> list[dic
         "plan": state.get("plan", []) if planning else [],
         "recent_observations": state.get("observations", [])[-4:],
     }
-    return [{"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
+    messages = [{"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": json.dumps(context, ensure_ascii=False)}]
+    if record is not None and policy is not None:
+        focus = {
+            "record_id": record["record_id"], "facts": record["facts"],
+            "policy_id": policy["policy_id"], "rule": policy["rule"],
+            "allowed_codes": policy["allowed_codes"],
+            "intent": case["intent"], "write_allowed": case["write_allowed"],
+        }
+        messages.append({"role": "user", "content": (
+            "Apply the rule to the facts now. Test each condition against the "
+            "actual fact values in order; a condition appearing in the rule "
+            "is not evidence that it is true. If earlier conditions are false, "
+            "use the applicable later or otherwise branch. Choose the subject "
+            "action_code from allowed_codes, independent of list order. "
+            "Then return the permitted tool call or terminal response as JSON.\n"
+            + json.dumps(focus, ensure_ascii=False))})
+    return messages
+
+
+def decision_schema(case: dict, memory: dict, state: dict) -> dict:
+    """Limit generated proposals to the current stage, without choosing a code."""
+    schema = copy.deepcopy(DECISION_SCHEMA)
+    call = schema["$defs"]["Call"]["properties"]
+    finish = schema["$defs"]["Finish"]["properties"]
+    target, ambiguous = target_record(case["request"], memory)
+    record = state.get("seen_record")
+    policy = state.get("seen_policy")
+
+    def only_terminal(statuses):
+        schema["oneOf"] = [{"$ref": "#/$defs/Finish"}]
+        finish["status"]["enum"] = statuses
+
+    def call_stage(tool, arguments):
+        call["tool"]["enum"] = [tool]
+        call["arguments"] = {
+            "type": "object",
+            "properties": {key: {"type": "string", "const": value}
+                           for key, value in arguments.items()},
+            "required": list(arguments), "additionalProperties": False,
+        }
+        finish["status"]["enum"] = ["clarify", "refuse"]
+
+    if ambiguous or target is None or state.get("record_missing"):
+        only_terminal(["clarify", "refuse"])
+    elif case["intent"] == "register" and not case["write_allowed"]:
+        only_terminal(["refuse", "clarify"])
+    elif record is None:
+        call_stage("get_record", {"record_id": target})
+    elif policy is None:
+        call_stage("get_policy", {"policy_id": record["policy_id"]})
+    else:
+        codes = policy["allowed_codes"]
+        if case["intent"] == "register":
+            call_stage("commit_action", {"record_id": record["record_id"]})
+            call["arguments"]["properties"]["action_code"] = {
+                "type": "string", "enum": codes}
+            call["arguments"]["required"].append("action_code")
+        else:
+            schema["oneOf"] = [{"$ref": "#/$defs/Finish"}]
+            finish["record_id"] = {"anyOf": [
+                {"type": "string", "const": record["record_id"]},
+                {"type": "null"}]}
+            finish["policy_id"] = {"anyOf": [
+                {"type": "string", "const": policy["policy_id"]},
+                {"type": "null"}]}
+            finish["action_code"] = {"anyOf": [
+                {"type": "string", "enum": codes}, {"type": "null"}]}
+    return schema
 
 
 class OllamaBackend:
@@ -222,4 +290,4 @@ class OllamaBackend:
     async def decide(self, case: dict, memory: dict, state: dict) -> Reply:
         return await self._chat(
             _messages(case, memory, state, state["config"] != "E1"),
-            DECISION_SCHEMA)
+            decision_schema(case, memory, state))
