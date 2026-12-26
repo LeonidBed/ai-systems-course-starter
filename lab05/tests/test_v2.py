@@ -132,8 +132,15 @@ class V2AgentTests(unittest.TestCase):
                               "mcp_calls": 0}, False)[-1]["content"])
         self.assertEqual(context["intent"], "register")
         self.assertEqual(context["target_record_id"], "R01")
+        self.assertEqual(context["next_required_step"]["tool"], "get_record")
         self.assertFalse(context["progress"]["record_observed"])
         self.assertNotIn("string", json.dumps(context["tools"]))
+        context["observed_record"] = {"record_id": "R01", "policy_id": "P01"}
+        state = {"seen_record": context["observed_record"], "seen_policy": None}
+        updated = json.loads(_messages(case, {}, state, True)[-1]["content"])
+        self.assertEqual(updated["next_required_step"],
+                         {"kind": "call", "tool": "get_policy",
+                          "arguments": {"policy_id": "P01"}})
         with self.assertRaises(ValueError):
             validate_plan({"kind": "plan", "steps": [""]})
         with self.assertRaises(ValueError):
