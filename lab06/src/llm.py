@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import platform
 from dataclasses import dataclass
 
 from .workflow import keyword_route
@@ -43,6 +44,39 @@ class OllamaBackend:
         matching = [item for item in tags.json().get("models", []) if item.get("name") == self.model]
         return {"model": self.model, "digest": matching[0].get("digest") if matching else None,
                 "ollama_version": version.json().get("version"), "options": self.options}
+
+    def warmup(self) -> None:
+        """One neutral request with the same model/options, outside measured tasks."""
+        schema = {"type": "object", "properties": {
+            "ready": {"type": "string", "enum": ["ready"]}},
+            "required": ["ready"], "additionalProperties": False}
+        answer = self.generate([
+            {"role": "system", "content": "Return the requested JSON readiness signal only."},
+            {"role": "user", "content": "Return ready."},
+        ], schema)
+        try:
+            if json.loads(answer.content) != {"ready": "ready"}:
+                raise ValueError("unexpected readiness response")
+        except (TypeError, ValueError) as exc:
+            raise ValueError("invalid Ollama warmup response") from exc
+
+    def runtime_info(self) -> dict:
+        """Report device only when Ollama exposes enough information to infer it."""
+        try:
+            reply = self.http.get("/api/ps")
+            reply.raise_for_status()
+            models = [item for item in reply.json().get("models", []) if item.get("name") == self.model]
+            if models:
+                item = models[0]
+                size = item.get("size")
+                vram = item.get("size_vram")
+                if isinstance(vram, int) and isinstance(size, int) and size > 0:
+                    kind = "CPU" if vram == 0 else ("GPU" if vram >= size else "CPU+GPU")
+                    return {"device_type": kind,
+                            "device_model": (platform.processor() or None) if kind == "CPU" else None}
+        except Exception:
+            pass
+        return {"device_type": None, "device_model": None}
 
 
 class MockBackend:

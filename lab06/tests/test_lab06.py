@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from make_demo import build_demo, write_demo
 from src.agents import action_schema, parse_response, run_case
@@ -126,11 +127,21 @@ class Lab06Tests(unittest.TestCase):
         summary, _, review = score([result], [self.cases["D01"]], [self.data["oracle"][0]], "E3")
         self.assertEqual((result["label"], summary["reviewer_worsened"], review[0]["worsened"]), ("INCIDENT", 1, True))
 
+    def test_e3_reviewer_confirms(self):
+        scripted = Scripted({"kind": "decide", "label": "ACCESS"}, {"kind": "decide", "label": "ACCESS"})
+        result = run_case(self.cases["D01"], self.labels, "E3", scripted)
+        summary, _, _ = score([result], [self.cases["D01"]], [self.data["oracle"][0]], "E3")
+        self.assertEqual((summary["agreement_a"], summary["agreement_m"], summary["AgreementRate"]), (1, 1, 1))
+        self.assertEqual((summary["reviewer_corrected"], summary["reviewer_worsened"]), (0, 0))
+
     def test_e3_reviewer_fallback(self):
         scripted = Scripted({"kind": "decide", "label": "ACCESS"}, "not-json")
         result = run_case(self.cases["D01"], self.labels, "E3", scripted)
         self.assertEqual((result["status"], result["label"], result["fallback"]), ("ok", "ACCESS", True))
         self.assertIsNone(result["prompt_tokens"])
+        summary, _, _ = score([result], [self.cases["D01"]], [self.data["oracle"][0]], "E3")
+        self.assertEqual((summary["agreement_a"], summary["agreement_m"], summary["agreement_coverage"]), (0, 0, 0))
+        self.assertIsNone(summary["AgreementRate"])
 
     def test_e3_recovers_performer_error(self):
         scripted = Scripted("not-json", {"kind": "decide", "label": "ACCESS"})
@@ -170,6 +181,40 @@ class Lab06Tests(unittest.TestCase):
         self.assertFalse(summary["complete"])
         self.assertEqual(scores[2]["status"], "missing")
 
+    def test_agreement_partial_and_no_valid_pairs(self):
+        cases = [self.cases["D01"], self.cases["D02"], self.cases["D03"]]
+        oracle = self.data["oracle"][:3]
+        rows = [
+            {"id": "D01", "status": "ok", "label": "ACCESS", "performer_status": "ok",
+             "performer_label": "ACCESS", "reviewer_status": "ok", "reviewer_label": "ACCESS"},
+            {"id": "D02", "status": "ok", "label": "INCIDENT", "performer_status": "ok",
+             "performer_label": "ACCESS", "reviewer_status": "ok", "reviewer_label": "INCIDENT"},
+            {"id": "D03", "status": "ok", "label": "GUIDANCE", "performer_status": "ok",
+             "performer_label": "GUIDANCE", "reviewer_status": "error", "reviewer_label": None, "fallback": True},
+        ]
+        summary, _, _ = score(rows, cases, oracle, "E3")
+        self.assertEqual((summary["agreement_a"], summary["agreement_m"]), (1, 2))
+        self.assertEqual(summary["AgreementRate"], 0.5)
+        self.assertEqual(summary["agreement_coverage"], 2 / 3)
+        self.assertEqual(summary["fallback"], 1)
+        rows[0]["reviewer_status"] = "error"
+        rows[0]["reviewer_label"] = None
+        rows[1]["reviewer_status"] = "error"
+        rows[1]["reviewer_label"] = None
+        empty, _, _ = score(rows, cases, oracle, "E3")
+        self.assertEqual(empty["agreement_m"], 0)
+        self.assertIsNone(empty["AgreementRate"])
+
+    def test_reviewer_metrics_not_applicable(self):
+        case = self.cases["D01"]
+        oracle = [self.data["oracle"][0]]
+        for config in ("E1", "E2"):
+            row = run_case(case, self.labels, "E1")
+            summary, _, _ = score([row], [case], oracle, config)
+            for key in ("reviewer_corrected", "reviewer_worsened", "delta_correct", "fallback",
+                        "AgreementRate", "agreement_a", "agreement_m", "agreement_coverage"):
+                self.assertIsNone(summary[key])
+
     def test_demo_pipeline_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
@@ -181,8 +226,65 @@ class Lab06Tests(unittest.TestCase):
                 run(data_dir, "demo", "E1", "rules", root / "E1")
             results = summarize(data_dir, "demo", root)
             self.assertEqual([row["correct"] for row in results], [4, 4, 4])
+            self.assertEqual(results[2]["AgreementRate"], 1)
+            self.assertEqual((results[2]["agreement_a"], results[2]["agreement_m"]), (4, 4))
             for name in ("experiments.csv", "case_scores.csv", "review.csv", "quality.png", "resources.png"):
                 self.assertGreater((root / "summary" / name).stat().st_size, 0)
+            raw = (root / "E1" / "outcomes.jsonl").read_bytes()
+            sentinel = root / "summary" / "student_notes.txt"
+            sentinel.write_text("keep", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                summarize(data_dir, "demo", root)
+            summarize(data_dir, "demo", root, overwrite_summary=True)
+            self.assertEqual((root / "E1" / "outcomes.jsonl").read_bytes(), raw)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
+
+    def test_warmup_is_separate_from_task_resources(self):
+        class FakeOllama:
+            model = "fake"
+            def __init__(self, model):
+                self.calls = 0
+            def model_info(self):
+                return {"model": self.model}
+            def warmup(self):
+                self.generate([], {"properties": {"ready": {}}})
+            def runtime_info(self):
+                return {"device_type": "CPU", "device_model": None}
+            def generate(self, messages, schema):
+                self.calls += 1
+                if "ready" in schema.get("properties", {}):
+                    return Response('{"ready":"ready"}', 100, 50)
+                return Response('{"kind":"decide","label":"INCIDENT"}', 4, 2)
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            write_demo(base / "data")
+            with patch("run_suite.OllamaBackend", FakeOllama):
+                rows = run(base / "data", "demo", "E2", "ollama", base / "run", case_id="D02", warmup=True)
+            metadata = json.loads((base / "run" / "run_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual((rows[0]["llm_calls"], rows[0]["prompt_tokens"]), (1, 4))
+            self.assertEqual((metadata["warmup"]["status"], metadata["selected_case"], metadata["complete"]),
+                             ("ok", "D02", False))
+            self.assertIsNotNone(metadata["warmup"]["elapsed_s"])
+
+    def test_failed_warmup_stops_before_task(self):
+        class FailingOllama:
+            def __init__(self, model):
+                pass
+            def model_info(self):
+                return {"model": "fake"}
+            def warmup(self):
+                raise TimeoutError("offline")
+            def generate(self, messages, schema):
+                raise AssertionError("task must not run")
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            write_demo(base / "data")
+            with patch("run_suite.OllamaBackend", FailingOllama):
+                with self.assertRaisesRegex(RuntimeError, "warmup failed"):
+                    run(base / "data", "demo", "E2", "ollama", base / "run", case_id="D02", warmup=True)
+            metadata = json.loads((base / "run" / "run_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual((metadata["warmup"]["status"], metadata["run_status"]), ("failed", "warmup_failed"))
+            self.assertFalse((base / "run" / "outcomes.jsonl").exists())
 
 
 if __name__ == "__main__":
