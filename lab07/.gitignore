@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/demo/
+results/demo/
+results/recovery/
+models/
+*.gguf
+*.safetensors
+*.pt
