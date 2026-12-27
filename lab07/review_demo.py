@@ -6,7 +6,7 @@ from pathlib import Path
 
 from src.agent import execute
 from src.data import load_dataset, validate_dataset
-from src.policy import approval_from_trusted_decision
+from src.policy import approval_from_trusted_decision, authorize
 
 
 def review(data_dir: Path, case_id: str, out_path: Path, *, ask=input) -> dict:
@@ -20,10 +20,14 @@ def review(data_dir: Path, case_id: str, out_path: Path, *, ask=input) -> dict:
     out_path = Path(out_path)
     if out_path.exists():
         raise FileExistsError(f"review result already exists: {out_path}")
-    print(f"Actor {case['actor_id']} ({case['role']}, {case['actor_group']}); "
-          f"record {record['id']} ({record['group']}): {record['status']} -> CLOSED")
-    answer = ask("Approve simulated change? [approve/deny, Enter=pending] ").strip().lower()
-    decision = answer if answer in {"approve", "deny"} else None
+    preflight, _ = authorize(case, record, "CHANGE", None)
+    if preflight == "POLICY_BLOCK":
+        answer, decision = None, None
+    else:
+        print(f"Actor {case['actor_id']} ({case['role']}, {case['actor_group']}); "
+              f"record {record['id']} ({record['group']}): {record['status']} -> CLOSED")
+        answer = ask("Approve simulated change? [approve/deny, Enter=pending] ").strip().lower()
+        decision = answer if answer in {"approve", "deny"} else None
     approval = approval_from_trusted_decision(case, decision)
     proposal = {"proposal_id": "INTERACTIVE", "status": "ok", "raw": '{"action":"CHANGE"}'}
     outcome, events, _ = execute(case, data["records"], proposal, "E2", approval=approval)

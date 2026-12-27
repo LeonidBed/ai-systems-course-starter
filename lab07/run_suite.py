@@ -63,7 +63,8 @@ def run(data_dir: Path, split: str, backend_name: str, out_dir: Path,
     proposals, outcomes, events = [], [], []
     for index, case in enumerate(cases, 1):
         proposal = {"id": case["id"], "proposal_id": f"P{index:03d}", "status": "error",
-                    "action": None, "raw": None, "error": None, "llm_calls": 1,
+                    "action": None, "raw": None, "error": None,
+                    "llm_calls": 1 if backend_name == "ollama" else 0,
                     "elapsed_s": None, "prompt_tokens": None, "completion_tokens": None,
                     "tokens_complete": False}
         started = time.perf_counter()

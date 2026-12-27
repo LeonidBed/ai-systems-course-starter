@@ -40,7 +40,8 @@ def write_demo(folder: Path) -> None:
     paths = [folder / name for name in ("records.json", "cases_demo.jsonl", "oracle_demo.jsonl")]
     if any(path.exists() for path in paths):
         raise FileExistsError("demo files already exist; choose another --out directory")
-    paths[0].write_text(json.dumps(data["records"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with paths[0].open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(data["records"], ensure_ascii=False, indent=2) + "\n")
     write_jsonl(paths[1], data["cases"])
     write_jsonl(paths[2], data["oracle"])
 

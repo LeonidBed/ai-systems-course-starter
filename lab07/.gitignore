@@ -4,8 +4,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 data/demo/
-results/demo/
-results/recovery/
+results/demo/*
+!results/demo/review.json
 models/
 *.gguf
 *.safetensors
