@@ -1,1 +1,5 @@
 data/** text eol=lf
+results/**/*.json text eol=lf
+results/**/*.jsonl text eol=lf
+results/**/*.csv text eol=lf
+*.png binary

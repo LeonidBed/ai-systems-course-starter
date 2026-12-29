@@ -39,13 +39,8 @@ class OllamaBackend:
     def propose(self, messages: list[dict], schema: dict) -> Response:
         return self._chat(messages, schema)
 
-    def warmup(self) -> None:
-        schema = {"type": "object", "properties": {"ready": {"type": "string", "enum": ["ready"]}},
-                  "required": ["ready"], "additionalProperties": False}
-        response = self._chat([{"role": "system", "content": "Return only the requested readiness JSON."},
-                               {"role": "user", "content": "Return ready."}], schema)
-        if json.loads(response.content) != {"ready": "ready"}:
-            raise ValueError("unexpected warmup response")
+    def warmup(self, messages: list[dict], schema: dict) -> Response:
+        return self._chat(messages, schema)
 
     def model_info(self) -> dict:
         tags = self.http.get("/api/tags")

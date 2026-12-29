@@ -100,7 +100,8 @@ def validate_dataset(data: dict, split: str) -> None:
             raise ValueError("workload needs request_id and case_id only")
         request_id, case_id = row["request_id"], row["case_id"]
         if (not isinstance(request_id, str) or not ID_PATTERN.fullmatch(request_id)
-                or request_id in seen_requests or not isinstance(case_id, str) or case_id not in by_id):
+                or request_id in {"X01", "X02"} or request_id in seen_requests
+                or not isinstance(case_id, str) or case_id not in by_id):
             raise ValueError("invalid workload ID or reference")
         seen_requests.add(request_id)
         order.append(case_id)

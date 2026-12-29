@@ -23,8 +23,11 @@ def benchmark(data_dir: Path, split: str, url: str, mode: str, out_dir: Path, *,
     validate_dataset(data, split)
     expected = {row["id"]: row for row in data["cases"]}
     names = ("client_results.jsonl", "client_metadata.json", "metrics_before.json", "metrics_after.json")
-    if not out_dir.is_dir() or any((out_dir / name).exists() for name in names):
-        raise FileExistsError("server directory missing or client output already exists")
+    if not out_dir.is_dir():
+        raise FileNotFoundError(f"server output directory is missing: {out_dir}")
+    existing = [name for name in names if (out_dir / name).exists()]
+    if existing:
+        raise FileExistsError(f"client raw output already exists in {out_dir}: {', '.join(existing)}")
     server_metadata = json.loads((out_dir / "server_metadata.json").read_text(encoding="utf-8"))
     with httpx.Client(base_url=url, timeout=timeout, trust_env=False) as client:
         health_reply = client.get("/health")

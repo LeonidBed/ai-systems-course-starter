@@ -15,7 +15,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 
 from .cache import LRUCache, cache_key
-from .classifier import PROMPT_SHA256, SCHEMA_VERSION, inference_hash, messages_for_request, parse_label, response_schema
+from .classifier import (PROMPT_SHA256, SCHEMA_VERSION, WARMUP_REQUEST, inference_hash,
+                         messages_for_request, parse_label, response_schema)
 from .data import load_rubric, write_json
 from .llm import MockBackend, OllamaBackend
 from .monitoring import Monitor
@@ -67,7 +68,9 @@ def create_app(data_dir: Path, mode: str, backend_name: str, out_dir: Path, *, m
     if warmup:
         started = time.perf_counter()
         try:
-            backend.warmup()
+            codes = [row["code"] for row in rubric["labels"]]
+            response = backend.warmup(messages_for_request(rubric, WARMUP_REQUEST, None), response_schema(codes))
+            parse_label(response.content, codes)
             warmup_info["status"] = "ok"
         except Exception as exc:
             warmup_info.update(status="failed", error=type(exc).__name__)
